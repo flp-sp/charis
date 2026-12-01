@@ -1,7 +1,7 @@
 # Contexto do sistema
 
 O `χάρις` é um sistema desktop de estudo bíblico com notas e múltiplas versões da bíblia.
-O projeto está em fase de especificação e implementação inicial.
+O projeto está com o MVP implementado: fases 0 a 9 do `docs/ROADMAP.md`.
 
 ## Branding
 

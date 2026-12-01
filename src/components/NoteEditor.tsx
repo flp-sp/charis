@@ -14,6 +14,7 @@ import {
   hybridMarkdown,
   refreshNoteDecorations,
 } from "../lib/markdownHybrid";
+import { registerNoteFlush } from "../lib/notesFlush";
 import type { BookInfo } from "../lib/types";
 
 const AUTOSAVE_DELAY_MS = 700;
@@ -33,6 +34,7 @@ interface ActiveNote {
   savedContent: string;
   dirty: boolean;
   saving: boolean;
+  savePromise: Promise<void> | null;
   pending: boolean;
 }
 
@@ -138,31 +140,37 @@ export function NoteEditor({
         setSaveState("saving");
       }
 
-      try {
-        await writeNote(note.folder, note.book, note.chapter, content);
-        note.savedContent = content;
-        note.dirty = note.content !== content;
-        if (mountedRef.current && activeNoteRef.current === note) {
-          setDirty(note.dirty);
-          setSaveState(note.dirty ? "pending" : "saved");
-          setError(null);
-        }
-      } catch (cause) {
-        note.dirty = true;
-        if (mountedRef.current && activeNoteRef.current === note) {
-          setDirty(true);
-          setSaveState("error");
-          setError({ kind: "write", message: String(cause) });
-        }
-      } finally {
-        note.saving = false;
-        if (note.pending) {
-          note.pending = false;
-          if (note.dirty) {
-            void persist(note);
+      const work = (async () => {
+        try {
+          await writeNote(note.folder, note.book, note.chapter, content);
+          note.savedContent = content;
+          note.dirty = note.content !== content;
+          if (mountedRef.current && activeNoteRef.current === note) {
+            setDirty(note.dirty);
+            setSaveState(note.dirty ? "pending" : "saved");
+            setError(null);
+          }
+        } catch (cause) {
+          note.dirty = true;
+          if (mountedRef.current && activeNoteRef.current === note) {
+            setDirty(true);
+            setSaveState("error");
+            setError({ kind: "write", message: String(cause) });
+          }
+        } finally {
+          note.saving = false;
+          note.savePromise = null;
+          if (note.pending) {
+            note.pending = false;
+            if (note.dirty) {
+              void persist(note);
+            }
           }
         }
-      }
+      })();
+
+      note.savePromise = work;
+      await work;
     },
     [],
   );
@@ -181,8 +189,17 @@ export function NoteEditor({
   const flush = useCallback(
     async (note: ActiveNote | null = activeNoteRef.current) => {
       cancelScheduledSave();
-      if (note && note.dirty) {
+      if (!note) {
+        return;
+      }
+      while (note.saving && note.savePromise) {
+        await note.savePromise;
+      }
+      if (note.dirty) {
         await persist(note);
+      }
+      while (note.saving && note.savePromise) {
+        await note.savePromise;
       }
     },
     [cancelScheduledSave, persist],
@@ -310,6 +327,7 @@ export function NoteEditor({
           savedContent: note.content,
           dirty: false,
           saving: false,
+          savePromise: null,
           pending: false,
         };
         applyContent(note.content, false);
@@ -389,15 +407,13 @@ export function NoteEditor({
     };
   }, [applyContent]);
 
+  useEffect(() => registerNoteFlush(() => flush()), [flush]);
+
   useEffect(() => {
     return () => {
-      cancelScheduledSave();
-      const note = activeNoteRef.current;
-      if (note && note.dirty) {
-        void persist(note);
-      }
+      void flush();
     };
-  }, [cancelScheduledSave, persist]);
+  }, [flush]);
 
   return (
     <div className="notes-editor">

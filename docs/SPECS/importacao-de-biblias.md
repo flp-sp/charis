@@ -45,8 +45,9 @@ configurada e disponibilizar a versão imediatamente na sidebar.
 - Reutiliza a validação da camada de dados de `parse-show-bible.md`.
 - A ação fica no diálogo de Configurações, na seção da pasta de bíblias.
 - A confirmação de sobrescrita é um modal do próprio app, traduzido como o resto da UI.
-- A inspeção valida e informa nome, versão, quantidade de livros e se já existe
-  arquivo com o mesmo nome, antes de qualquer cópia.
+- A inspeção valida e informa nome, versão, quantidade de livros, se já existe
+  arquivo com o mesmo nome e se o arquivo selecionado já é o próprio destino,
+  antes de qualquer cópia.
 - A gravação copia para um arquivo temporário na pasta de destino e só então o
   renomeia para o nome final; em caso de falha, o arquivo anterior é preservado.
 - Selecionar um arquivo que já está na pasta de bíblias não copia nem apaga nada;

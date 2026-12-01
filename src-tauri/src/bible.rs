@@ -40,6 +40,7 @@ pub struct ImportInspection {
     pub version: String,
     pub book_count: usize,
     pub exists: bool,
+    pub same_file: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -205,6 +206,7 @@ fn inspect_source(folder: &str, source: &Path) -> Result<(PathBuf, ImportInspect
     let version = version_id(source);
     safe_version(&version)?;
     let destination = directory.join(&file_name);
+    let same_destination = same_file(source, &destination);
     Ok((
         destination.clone(),
         ImportInspection {
@@ -212,6 +214,7 @@ fn inspect_source(folder: &str, source: &Path) -> Result<(PathBuf, ImportInspect
             version,
             book_count: books.len(),
             exists: destination.is_file(),
+            same_file: same_destination,
         },
     ))
 }
@@ -288,7 +291,7 @@ pub async fn import_bible(
         let source = require_json_file(&source)?;
         let (destination, inspection) = inspect_source(&folder, &source)?;
 
-        if same_file(&source, &destination) {
+        if inspection.same_file {
             return Ok(BibleSummary {
                 version: inspection.version,
                 file_name: inspection.file_name,

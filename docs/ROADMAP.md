@@ -87,9 +87,9 @@ Commit: `feat: resiliência de pastas e recarga ao focar`
 
 ## Fase 9 — Fechamento
 
-- [ ] README final de desenvolvimento.
-- [ ] Revisão das specs contra a implementação.
-- [ ] Limpeza de código e configurações.
+- [x] README final de desenvolvimento.
+- [x] Revisão das specs contra a implementação.
+- [x] Limpeza de código e configurações.
 
 Commit: `docs: instruções de desenvolvimento e revisão final`
 

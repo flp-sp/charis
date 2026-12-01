@@ -116,7 +116,7 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
     setImportState({ kind: "working", phase: "validating" });
     try {
       const inspection = await inspectBible(biblesPath, selected);
-      if (inspection.exists) {
+      if (inspection.exists && !inspection.sameFile) {
         setImportState({ kind: "idle" });
         setPendingImport({ source: selected, inspection });
         return;

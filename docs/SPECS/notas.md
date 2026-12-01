@@ -51,6 +51,8 @@ bíblicas clicáveis, sem perder o texto-fonte.
 - Notas em markdown puro (ADR 0003).
 - Editor escolhido na implementação; a referência é CodeMirror 6 com decorações.
 - O autosave usa debounce de 700 ms.
+- Ao fechar a janela, uma gravação de nota pendente é concluída antes de destruir a
+  janela.
 - O parser de `[[ ]]` resolve o livro pelo `abbrev` ou pelo `name` da versão do meio,
   sem diferenciar maiúsculas/minúsculas.
 - O caminho usa `abbrev` em minúsculas e o número do capítulo sem zero à esquerda.

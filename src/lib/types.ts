@@ -72,6 +72,7 @@ export interface ImportInspection {
   version: string;
   bookCount: number;
   exists: boolean;
+  sameFile: boolean;
 }
 
 export interface BookInfo {

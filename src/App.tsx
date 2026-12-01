@@ -10,6 +10,7 @@ import { checkFolder, saveConfig, setMenuLanguage } from "./lib/api";
 import { BiblesRefreshProvider } from "./lib/bibles";
 import { ConfigProvider, useConfig } from "./lib/config";
 import { I18nProvider, useI18n } from "./lib/i18n";
+import { flushNotes } from "./lib/notesFlush";
 import type { VerseHighlight, WindowState } from "./lib/types";
 import { useWindowTracking } from "./lib/window";
 
@@ -116,6 +117,7 @@ function Shell({
     onChange: (windowState) =>
       updateConfig((current) => ({ ...current, window: windowState })),
     onClose: async (windowState) => {
+      await flushNotes();
       if (config) {
         await saveConfig({ ...config, window: windowState });
       }
