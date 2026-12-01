@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# Tauri
+src-tauri/target
+src-tauri/gen
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Sistema
+.DS_Store
+Thumbs.db

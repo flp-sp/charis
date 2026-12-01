@@ -15,10 +15,10 @@ Commit: `docs: estrutura SDD média e specs preenchidas`
 
 ## Fase 1 — Scaffold Tauri + React + TS
 
-- [ ] `package.json`, Vite, `tsconfig` e scripts de desenvolvimento.
-- [ ] `src/` (React + TypeScript) e `src-tauri/` (Rust).
-- [ ] Janela básica abrindo o app React.
-- [ ] README de desenvolvimento com pré-requisitos.
+- [x] `package.json`, Vite, `tsconfig` e scripts de desenvolvimento.
+- [x] `src/` (React + TypeScript) e `src-tauri/` (Rust).
+- [x] Janela básica abrindo o app React.
+- [x] README de desenvolvimento com pré-requisitos.
 
 Commit: `chore: scaffold do app Tauri com React e TypeScript`
 
