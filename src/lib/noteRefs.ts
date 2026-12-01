@@ -12,7 +12,7 @@ export interface NoteReference {
 }
 
 const DIRECTIVE = /\[\[([^\[\]\n]+)\]\]/g;
-const TARGET = /^(.+?)\s+(\d+)(?::(\d+))?$/;
+const TARGET = /^(.+?)\s+(\d+)(?::(\d+))?(?:\s+\([^)]+\))?$/;
 
 function normalize(value: string): string {
   return value.trim().toLowerCase();
