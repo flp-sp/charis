@@ -3,12 +3,21 @@ import { useConfig } from "../lib/config";
 import { useI18n } from "../lib/i18n";
 import type { RightTab } from "../lib/types";
 import { BiblePanel } from "./BiblePanel";
+import { NotesPanel } from "./NotesPanel";
 
 interface RightColumnProps {
   onOpenSettings: () => void;
+  onOpenReference: (
+    book: string,
+    chapter: number,
+    verse: number | null,
+  ) => void;
 }
 
-export function RightColumn({ onOpenSettings }: RightColumnProps) {
+export function RightColumn({
+  onOpenSettings,
+  onOpenReference,
+}: RightColumnProps) {
   const { config, updateConfig } = useConfig();
   const { t } = useI18n();
   const tab: RightTab = config?.right.tab ?? "notes";
@@ -80,9 +89,15 @@ export function RightColumn({ onOpenSettings }: RightColumnProps) {
           onOpenSettings={onOpenSettings}
         />
       ) : (
-        <div className="column-body notes-placeholder">
-          <p className="placeholder">{t("notes.placeholder")}</p>
-        </div>
+        <NotesPanel
+          notesFolder={config.paths.notes}
+          biblesFolder={config.paths.bibles}
+          middleVersion={config.middle.version}
+          middleBook={config.middle.book}
+          middleChapter={config.middle.chapter}
+          onOpenSettings={onOpenSettings}
+          onOpenReference={onOpenReference}
+        />
       )}
     </section>
   );

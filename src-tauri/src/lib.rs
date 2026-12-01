@@ -1,6 +1,7 @@
 mod bible;
 mod config;
 mod menu;
+mod notes;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -20,6 +21,8 @@ pub fn run() {
             bible::list_bibles,
             bible::list_books,
             bible::read_chapter,
+            notes::read_note,
+            notes::write_note,
             config::get_config,
             config::save_config,
             menu::set_menu_language

@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { readChapter } from "../lib/api";
 import { useI18n } from "../lib/i18n";
-import type { Chapter, ColumnState } from "../lib/types";
+import type { Chapter, ColumnState, VerseHighlight } from "../lib/types";
 
 type ChapterState =
   | { kind: "idle" }
@@ -14,16 +14,19 @@ interface BiblePanelProps {
   folder: string;
   column: ColumnState;
   onOpenSettings: () => void;
+  highlight?: VerseHighlight | null;
 }
 
 export function BiblePanel({
   folder,
   column,
   onOpenSettings,
+  highlight,
 }: BiblePanelProps) {
   const { t } = useI18n();
   const [state, setState] = useState<ChapterState>({ kind: "idle" });
   const [copyError, setCopyError] = useState<string | null>(null);
+  const listRef = useRef<HTMLOListElement | null>(null);
 
   useEffect(() => {
     if (!folder || !column.version || !column.book || !column.chapter) {
@@ -51,6 +54,22 @@ export function BiblePanel({
       active = false;
     };
   }, [column.book, column.chapter, column.version, folder]);
+
+  useEffect(() => {
+    if (!highlight || state.kind !== "ready") {
+      return;
+    }
+    if (
+      highlight.book !== state.chapter.book ||
+      highlight.chapter !== state.chapter.chapter
+    ) {
+      return;
+    }
+    const element = listRef.current?.querySelector<HTMLElement>(
+      `[data-verse="${highlight.verse}"]`,
+    );
+    element?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [highlight, state]);
 
   async function copyReference(chapter: Chapter, verse: number) {
     const reference = `${chapter.bookName} ${chapter.chapter}:${verse} (${chapter.version})`;
@@ -116,12 +135,22 @@ export function BiblePanel({
         <span className="bible-version">{chapter.version}</span>
       </header>
 
-      <ol className="verse-list">
+      <ol className="verse-list" ref={listRef}>
         {chapter.verses.map((verse, index) => {
           const number = index + 1;
           const reference = `${chapter.bookName} ${chapter.chapter}:${number} (${chapter.version})`;
+          const highlighted =
+            highlight !== undefined &&
+            highlight !== null &&
+            highlight.book === chapter.book &&
+            highlight.chapter === chapter.chapter &&
+            highlight.verse === number;
           return (
-            <li key={number} className="verse">
+            <li
+              key={number}
+              className={`verse${highlighted ? " verse-highlight" : ""}`}
+              data-verse={number}
+            >
               <button
                 type="button"
                 className="verse-number"

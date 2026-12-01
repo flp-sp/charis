@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { BiblePanel } from "./components/BiblePanel";
 import { FirstRunDialog } from "./components/FirstRunDialog";
@@ -8,6 +8,7 @@ import { SettingsDialog } from "./components/SettingsDialog";
 import { setMenuLanguage } from "./lib/api";
 import { ConfigProvider, useConfig } from "./lib/config";
 import { I18nProvider, useI18n } from "./lib/i18n";
+import type { VerseHighlight } from "./lib/types";
 
 function App() {
   return (
@@ -90,7 +91,42 @@ function Shell({
   const { t } = useI18n();
   const { config, updateConfig } = useConfig();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [highlight, setHighlight] = useState<VerseHighlight | null>(null);
   const sidebarCollapsed = config?.sidebarCollapsed ?? false;
+  const middleBook = config?.middle.book ?? "";
+  const middleChapter = config?.middle.chapter ?? 0;
+
+  const openReference = useCallback(
+    (book: string, chapter: number, verse: number | null) => {
+      updateConfig((current) => ({
+        ...current,
+        middle: { ...current.middle, book, chapter },
+      }));
+      setHighlight(
+        verse === null
+          ? null
+          : { book, chapter, verse, nonce: Date.now() },
+      );
+    },
+    [updateConfig],
+  );
+
+  useEffect(() => {
+    if (!highlight) {
+      return;
+    }
+    if (highlight.book !== middleBook || highlight.chapter !== middleChapter) {
+      setHighlight(null);
+    }
+  }, [highlight, middleBook, middleChapter]);
+
+  useEffect(() => {
+    if (!highlight) {
+      return;
+    }
+    const timer = window.setTimeout(() => setHighlight(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [highlight]);
 
   useEffect(() => {
     let disposed = false;
@@ -145,10 +181,14 @@ function Shell({
           folder={config?.paths.bibles ?? ""}
           column={config?.middle ?? { version: "", book: "", chapter: 1 }}
           onOpenSettings={() => setSettingsOpen(true)}
+          highlight={highlight}
         />
       </section>
 
-      <RightColumn onOpenSettings={() => setSettingsOpen(true)} />
+      <RightColumn
+        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenReference={openReference}
+      />
 
       {firstRun && <FirstRunDialog />}
       <SettingsDialog

@@ -60,11 +60,11 @@ Commit: `feat: painéis de bíblia independentes`
 
 ## Fase 6 — Notas
 
-- [ ] Resolver `<pasta-notas>/<abbrev>/<capitulo>.md`.
-- [ ] Criar pastas e arquivo ao salvar.
-- [ ] Editor markdown híbrido com autosave em tempo real.
-- [ ] `[[ ]]` abre a referência na coluna do meio.
-- [ ] Aba Notas exibe a nota do capítulo da coluna do meio.
+- [x] Resolver `<pasta-notas>/<abbrev>/<capitulo>.md`.
+- [x] Criar pastas e arquivo ao salvar.
+- [x] Editor markdown híbrido com autosave em tempo real.
+- [x] `[[ ]]` abre a referência na coluna do meio.
+- [x] Aba Notas exibe a nota do capítulo da coluna do meio.
 
 Commit: `feat: notas markdown por capítulo com autosave`
 

@@ -6,6 +6,7 @@ import type {
   Chapter,
   ConfigLoad,
   Language,
+  NoteContent,
 } from "./types";
 
 export function getConfig(): Promise<ConfigLoad> {
@@ -34,6 +35,28 @@ export function readChapter(
   chapter: number,
 ): Promise<Chapter> {
   return invoke<Chapter>("read_chapter", { folder, version, book, chapter });
+}
+
+export function readNote(
+  notesFolder: string,
+  book: string,
+  chapter: number,
+): Promise<NoteContent> {
+  return invoke<NoteContent>("read_note", { notesFolder, book, chapter });
+}
+
+export function writeNote(
+  notesFolder: string,
+  book: string,
+  chapter: number,
+  content: string,
+): Promise<NoteContent> {
+  return invoke<NoteContent>("write_note", {
+    notesFolder,
+    book,
+    chapter,
+    content,
+  });
 }
 
 export function setMenuLanguage(language: Language): Promise<void> {

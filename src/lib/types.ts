@@ -80,3 +80,18 @@ export interface Chapter {
   chapter: number;
   verses: string[];
 }
+
+export interface NoteContent {
+  book: string;
+  chapter: number;
+  path: string;
+  content: string;
+  exists: boolean;
+}
+
+export interface VerseHighlight {
+  book: string;
+  chapter: number;
+  verse: number;
+  nonce: number;
+}

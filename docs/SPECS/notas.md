@@ -2,7 +2,7 @@
 
 - Nome: Notas
 - Descrição: Descreve como as notas são editadas, armazenadas e referenciadas
-- Status: especificado
+- Status: implementado
 - Documentos relacionados: `tela-principal.md`, `persistencia-e-config.md`, `parse-show-bible.md`
 
 ## Contexto
@@ -50,35 +50,35 @@ bíblicas clicáveis, sem perder o texto-fonte.
 
 - Notas em markdown puro (ADR 0003).
 - Editor escolhido na implementação; a referência é CodeMirror 6 com decorações.
-- O debounce do autosave é definido na implementação e registrado na spec se mudar.
+- O autosave usa debounce de 700 ms.
 - O parser de `[[ ]]` resolve o livro pelo `abbrev` ou pelo `name` da versão do meio,
   sem diferenciar maiúsculas/minúsculas.
 - O caminho usa `abbrev` em minúsculas e o número do capítulo sem zero à esquerda.
 
 ## Critérios de aceite
 
-- [ ] CA1: escrever em uma nota cria o arquivo no caminho correto.
-- [ ] CA2: fechar e reabrir o app mantém o conteúdo da nota.
-- [ ] CA3: a mesma nota aparece ao trocar a versão da bíblia.
-- [ ] CA4: trocar o capítulo do meio mostra a nota do novo capítulo.
-- [ ] CA5: digitar formatação mostra o texto renderizado fora do cursor e a sintaxe
+- [x] CA1: escrever em uma nota cria o arquivo no caminho correto.
+- [x] CA2: fechar e reabrir o app mantém o conteúdo da nota.
+- [x] CA3: a mesma nota aparece ao trocar a versão da bíblia.
+- [x] CA4: trocar o capítulo do meio mostra a nota do novo capítulo.
+- [x] CA5: digitar formatação mostra o texto renderizado fora do cursor e a sintaxe
   no trecho em edição.
-- [ ] CA6: o arquivo `.md` aberto em um editor externo mostra o markdown puro.
-- [ ] CA7: `[[jo 3:16]]` e `[[João 3:16]]` abrem João 3 no meio.
-- [ ] CA8: uma referência inexistente não gera erro.
-- [ ] CA9: alteração externa com editor limpo é recarregada ao focar.
-- [ ] CA10: alteração externa com editor sujo não sobrescreve o texto local.
+- [x] CA6: o arquivo `.md` aberto em um editor externo mostra o markdown puro.
+- [x] CA7: `[[jo 3:16]]` e `[[João 3:16]]` abrem João 3 no meio.
+- [x] CA8: uma referência inexistente não gera erro.
+- [x] CA9: alteração externa com editor limpo é recarregada ao focar.
+- [x] CA10: alteração externa com editor sujo não sobrescreve o texto local.
 
 ## Tarefas
 
-- [ ] T1: implementar resolução e criação do caminho da nota.
-- [ ] T2: implementar leitura/gravação de `.md`.
-- [ ] T3: implementar o editor híbrido.
-- [ ] T4: implementar autosave com debounce.
-- [ ] T5: implementar referências `[[ ]]` e navegação no meio.
-- [ ] T6: seguir o capítulo do meio.
-- [ ] T7: implementar recarga ao focar com proteção de edição suja.
-- [ ] T8: implementar mensagens de erro de escrita.
+- [x] T1: implementar resolução e criação do caminho da nota.
+- [x] T2: implementar leitura/gravação de `.md`.
+- [x] T3: implementar o editor híbrido.
+- [x] T4: implementar autosave com debounce.
+- [x] T5: implementar referências `[[ ]]` e navegação no meio.
+- [x] T6: seguir o capítulo do meio.
+- [x] T7: implementar recarga ao focar com proteção de edição suja.
+- [x] T8: implementar mensagens de erro de escrita.
 
 ## Riscos
 
