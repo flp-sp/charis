@@ -1,0 +1,98 @@
+# Roadmap de implementação
+
+Cada fase termina em um commit na `main` (trunk-based, Conventional Commits).
+O autor do projeto executa os commits. Sem tags e sem testes automatizados nesta fase.
+
+## Fase 0 — Documentação SDD
+
+- [x] Criar `docs/SDD.md`, `docs/ROADMAP.md` e `docs/TEMPLATE-SPEC.md`.
+- [x] Expandir specs existentes e criar `persistencia-e-config.md` e `importacao-de-biblias.md`.
+- [x] Criar ADRs em `docs/DECISIONS/`.
+- [x] Atualizar `CONTEXT.md`.
+- [x] Criar `AGENTS.md`.
+
+Commit: `docs: estrutura SDD média e specs preenchidas`
+
+## Fase 1 — Scaffold Tauri + React + TS
+
+- [ ] `package.json`, Vite, `tsconfig` e scripts de desenvolvimento.
+- [ ] `src/` (React + TypeScript) e `src-tauri/` (Rust).
+- [ ] Janela básica abrindo o app React.
+- [ ] README de desenvolvimento com pré-requisitos.
+
+Commit: `chore: scaffold do app Tauri com React e TypeScript`
+
+## Fase 2 — Camada de dados e configuração
+
+- [ ] Comandos Tauri para listar e ler os `.json` da pasta de bíblias.
+- [ ] Validação do formato de bíblia.
+- [ ] Leitura e gravação atômica do config JSON na pasta de dados do app.
+- [ ] Tipos compartilhados entre Rust e TypeScript.
+
+Commit: `feat: leitura de bíblias e configuração local`
+
+## Fase 3 — Shell, i18n, tema e menu
+
+- [ ] Layout base com as três colunas.
+- [ ] i18n pt-BR/en com escolha na primeira execução.
+- [ ] Tema claro/escuro alternável e persistido.
+- [ ] Menu do app com configuração das pastas de bíblias e notas.
+
+Commit: `feat: shell do app com i18n, tema e menu de configurações`
+
+## Fase 4 — Sidebar
+
+- [ ] Recolher/expandir, expandida na primeira execução.
+- [ ] Seleção de coluna de destino (meio por padrão), versão, livro e capítulo.
+- [ ] Nomes dos livros vindos da versão da coluna do meio.
+- [ ] Estado persistido no config.
+
+Commit: `feat: sidebar de seleção com estado persistido`
+
+## Fase 5 — Painéis de bíblia
+
+- [ ] Colunas do meio e da direita independentes.
+- [ ] Navbar da direita alternando Bíblia/Notas.
+- [ ] Números de versículo clicáveis copiando `Livro Cap:Vers (versão)`.
+- [ ] Sem sincronização entre colunas.
+
+Commit: `feat: painéis de bíblia independentes`
+
+## Fase 6 — Notas
+
+- [ ] Resolver `<pasta-notas>/<abbrev>/<capitulo>.md`.
+- [ ] Criar pastas e arquivo ao salvar.
+- [ ] Editor markdown híbrido com autosave em tempo real.
+- [ ] `[[ ]]` abre a referência na coluna do meio.
+- [ ] Aba Notas exibe a nota do capítulo da coluna do meio.
+
+Commit: `feat: notas markdown por capítulo com autosave`
+
+## Fase 7 — Importação de bíblias
+
+- [ ] Botão de importação com seletor de arquivo.
+- [ ] Validação antes de copiar.
+- [ ] Cópia para a pasta configurada, com confirmação de sobrescrita.
+- [ ] Atualização da lista de versões.
+
+Commit: `feat: importação de novas bíblias pela interface`
+
+## Fase 8 — Resiliência e recarga
+
+- [ ] Pasta ausente/inválida pede outra pasta.
+- [ ] Recarga de `.json` e `.md` ao focar a janela.
+- [ ] Restauração de janela, sidebar e colunas.
+
+Commit: `feat: resiliência de pastas e recarga ao focar`
+
+## Fase 9 — Fechamento
+
+- [ ] README final de desenvolvimento.
+- [ ] Revisão das specs contra a implementação.
+- [ ] Limpeza de código e configurações.
+
+Commit: `docs: instruções de desenvolvimento e revisão final`
+
+## Fase futura — Distribuição
+
+Fora deste plano: instaladores para Windows e Linux.
