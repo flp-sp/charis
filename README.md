@@ -60,12 +60,15 @@ Empacotamento (instaladores) fica para uma fase futura; `bundle.active` está `f
 ```
 src/                 interface React + TypeScript
 src/main.tsx         entrada da UI
-src/App.tsx          shell inicial
-src/styles.css       estilos globais
+src/App.tsx          shell, colunas e banners
+src/styles.css       estilos e temas claro/escuro
+src/components/      diálogos de primeira execução e configurações
 src/lib/api.ts       comandos Tauri tipados
+src/lib/config.tsx   carregamento e persistência do config
+src/lib/i18n.tsx     traduções pt-BR/en
 src/lib/types.ts     tipos compartilhados com o Rust
 src-tauri/           núcleo Rust e configuração do Tauri
-src-tauri/src/       comandos de bíblia/config e inicialização
+src-tauri/src/       comandos, menu e inicialização
 src-tauri/icons/     ícones do app
 data/                bíblias de exemplo (somente leitura)
 docs/                SDD, specs, decisões e roadmap

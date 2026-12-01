@@ -5,6 +5,7 @@ import type {
   BookInfo,
   Chapter,
   ConfigLoad,
+  Language,
 } from "./types";
 
 export function getConfig(): Promise<ConfigLoad> {
@@ -33,4 +34,8 @@ export function readChapter(
   chapter: number,
 ): Promise<Chapter> {
   return invoke<Chapter>("read_chapter", { folder, version, book, chapter });
+}
+
+export function setMenuLanguage(language: Language): Promise<void> {
+  return invoke<void>("set_menu_language", { language });
 }

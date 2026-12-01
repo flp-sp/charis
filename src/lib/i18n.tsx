@@ -1,0 +1,132 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  type ReactNode,
+} from "react";
+import type { Language } from "./types";
+
+const pt = {
+  "brand.tagline": "Estudo bíblico com notas e versões",
+  "layout.sidebar": "Navegação",
+  "layout.sidebarHint": "A seleção de versão, livro e capítulo entra na Fase 4.",
+  "layout.middle": "Bíblia",
+  "layout.right": "Bíblia / Notas",
+  "layout.biblePlaceholder": "A coluna de bíblia entra na Fase 5.",
+  "layout.rightPlaceholder": "As abas Bíblia e Notas entram na Fase 5.",
+  "settings.title": "Configurações",
+  "settings.language": "Idioma",
+  "settings.theme": "Tema",
+  "theme.light": "Claro",
+  "theme.dark": "Escuro",
+  "settings.biblesFolder": "Pasta de bíblias",
+  "settings.notesFolder": "Pasta de notas",
+  "settings.choose": "Escolher pasta",
+  "settings.notSet": "Não configurada",
+  "settings.biblesOk": "{count} versões válidas",
+  "settings.biblesBad": "{count} arquivos inválidos",
+  "settings.biblesError": "Não foi possível ler a pasta: {message}",
+  "settings.hint": "As alterações são salvas automaticamente.",
+  "settings.close": "Fechar",
+  "firstRun.title": "Bem-vindo ao χάρις",
+  "firstRun.description":
+    "Escolha o idioma e as pastas onde ficam as bíblias e as notas.",
+  "firstRun.pathsHint":
+    "Você pode alterar as pastas depois no menu Configurações.",
+  "firstRun.start": "Começar",
+  "common.loading": "Carregando…",
+  "common.startupError": "Não foi possível carregar a configuração: {message}",
+  "common.recovered":
+    "O config anterior era inválido. Uma cópia foi salva em config.bak e os padrões foram restaurados.",
+  "common.saveError": "Não foi possível salvar a configuração",
+  "common.dismiss": "Dispensar",
+} as const;
+
+export type TranslationKey = keyof typeof pt;
+
+const en: Record<TranslationKey, string> = {
+  "brand.tagline": "Bible study with notes and versions",
+  "layout.sidebar": "Navigation",
+  "layout.sidebarHint": "Version, book and chapter selection arrives in Phase 4.",
+  "layout.middle": "Bible",
+  "layout.right": "Bible / Notes",
+  "layout.biblePlaceholder": "The Bible column arrives in Phase 5.",
+  "layout.rightPlaceholder": "The Bible and Notes tabs arrive in Phase 5.",
+  "settings.title": "Settings",
+  "settings.language": "Language",
+  "settings.theme": "Theme",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "settings.biblesFolder": "Bibles folder",
+  "settings.notesFolder": "Notes folder",
+  "settings.choose": "Choose folder",
+  "settings.notSet": "Not configured",
+  "settings.biblesOk": "{count} valid versions",
+  "settings.biblesBad": "{count} invalid files",
+  "settings.biblesError": "Could not read the folder: {message}",
+  "settings.hint": "Changes are saved automatically.",
+  "settings.close": "Close",
+  "firstRun.title": "Welcome to χάρις",
+  "firstRun.description":
+    "Choose the language and the folders where bibles and notes live.",
+  "firstRun.pathsHint": "You can change the folders later in the Settings menu.",
+  "firstRun.start": "Start",
+  "common.loading": "Loading…",
+  "common.startupError": "Could not load the configuration: {message}",
+  "common.recovered":
+    "The previous config was invalid. A copy was saved as config.bak and defaults were restored.",
+  "common.saveError": "Could not save the configuration",
+  "common.dismiss": "Dismiss",
+};
+
+const dictionaries: Record<Language, Record<TranslationKey, string>> = {
+  "pt-BR": pt,
+  en,
+};
+
+type Vars = Record<string, string | number>;
+
+function interpolate(template: string, vars: Vars): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    vars[key] === undefined ? match : String(vars[key]),
+  );
+}
+
+interface I18nContextValue {
+  language: Language;
+  t: (key: TranslationKey, vars?: Vars) => string;
+}
+
+const I18nContext = createContext<I18nContextValue | null>(null);
+
+export function I18nProvider({
+  language,
+  children,
+}: {
+  language: Language;
+  children: ReactNode;
+}) {
+  const t = useCallback(
+    (key: TranslationKey, vars: Vars = {}) =>
+      interpolate(dictionaries[language][key], vars),
+    [language],
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  const value = useMemo(() => ({ language, t }), [language, t]);
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n(): I18nContextValue {
+  const value = useContext(I18nContext);
+  if (!value) {
+    throw new Error("useI18n deve ser usado dentro de I18nProvider");
+  }
+  return value;
+}

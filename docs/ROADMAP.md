@@ -33,10 +33,10 @@ Commit: `feat: leitura de bíblias e configuração local`
 
 ## Fase 3 — Shell, i18n, tema e menu
 
-- [ ] Layout base com as três colunas.
-- [ ] i18n pt-BR/en com escolha na primeira execução.
-- [ ] Tema claro/escuro alternável e persistido.
-- [ ] Menu do app com configuração das pastas de bíblias e notas.
+- [x] Layout base com as três colunas.
+- [x] i18n pt-BR/en com escolha na primeira execução.
+- [x] Tema claro/escuro alternável e persistido.
+- [x] Menu do app com configuração das pastas de bíblias e notas.
 
 Commit: `feat: shell do app com i18n, tema e menu de configurações`
 
