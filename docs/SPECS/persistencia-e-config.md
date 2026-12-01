@@ -3,7 +3,7 @@
 - Nome: Persistência e configuração
 - Descrição: Descreve o arquivo de configuração, pastas externas e ciclo de vida do estado
 - Status: implementado
-- Documentos relacionados: `tela-principal.md`, `sidebar-esquerda.md`, `notas.md`, `parse-show-bible.md`
+- Documentos relacionados: `tela-principal.md`, `sidebar-esquerda.md`, `notas.md`, `parse-show-bible.md`, `distribuicao.md`
 
 ## Contexto
 
@@ -21,8 +21,8 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
   (diretório de configuração do Tauri).
 - RF2: o arquivo usa o schema abaixo, com `schemaVersion` para migrações futuras.
 - RF3: a gravação é atômica (arquivo temporário + renomeação).
-- RF4: na primeira execução, o app pergunta o idioma (`pt-BR` ou `en`) e solicita
-  as pastas de bíblias e de notas por diálogo.
+- RF4: na primeira execução, o app pergunta o idioma (`pt-BR` ou `en`) e pede
+  confirmação das pastas de bíblias e de notas por diálogo.
 - RF5: sem pastas configuradas, o app não tenta ler dados até que sejam escolhidas.
 - RF6: a primeira execução grava: meio em `en_kjv/jo/3`, direita na aba `Notas`,
   tema claro, sidebar expandida.
@@ -33,6 +33,9 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
 - RF10: config corrompido é renomeado para `config.bak` e recriado com os padrões,
   com aviso ao usuário.
 - RF11: mudanças de estado são gravadas com debounce para evitar escritas excessivas.
+- RF12: sem `config.json`, o app copia as bíblias de exemplo para
+  `<pasta-de-dados>/bibles`, cria `<pasta-de-dados>/notes` e grava os caminhos no
+  config; a cópia não sobrescreve arquivos existentes.
 
 ## Schema
 
@@ -89,6 +92,9 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
 
 - Configuração local em JSON (ADR 0005).
 - Pastas externas (ADR 0002).
+- Bíblias de exemplo embarcadas e copiadas no primeiro uso (ADR 0006). Em builds de
+  desenvolvimento a origem é `data/` no repositório; em builds empacotados é o
+  diretório de recursos do app.
 - Gravações do config usam debounce de 250 ms; o rastreamento da janela usa
   500 ms (notas têm debounce próprio de 700 ms).
 - Configurações de tema, idioma e pastas ficam no menu do app, não na sidebar.
@@ -104,12 +110,15 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
 ## Critérios de aceite
 
 - [x] CA1: fechar e reabrir restaura tema, idioma, caminhos, colunas, janela e sidebar.
-- [x] CA2: o config é criado na primeira execução com os valores padrão.
+- [x] CA2: o config é criado na primeira execução com os valores padrão e os
+  caminhos das pastas de exemplo.
 - [x] CA3: apagar uma pasta e reabrir dispara o diálogo de escolha.
 - [x] CA4: cancelar o diálogo mostra estado vazio sem travar.
 - [x] CA5: um config inválido vira `config.bak` e o app inicia com padrões.
 - [x] CA6: alterar um `.json`/`.md` fora do app e focar a janela reflete a mudança.
 - [x] CA7: gravações são atômicas e não deixam JSON pela metade.
+- [x] CA8: uma instalação limpa já abre com as bíblias de exemplo e as pastas
+  criadas, sem exigir cópia manual.
 
 ## Tarefas
 
@@ -120,6 +129,7 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
 - [x] T5: implementar backup de config corrompido.
 - [x] T6: implementar debounce de gravação.
 - [x] T7: implementar recarga ao focar.
+- [x] T8: semear as bíblias de exemplo na primeira execução.
 
 ## Riscos
 

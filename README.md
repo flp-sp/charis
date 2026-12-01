@@ -8,7 +8,8 @@ lateral e notas em markdown por capítulo.
 - **Stack:** Tauri 2 + React 19 + TypeScript + Vite.
 - **Alvos:** Windows e Linux (sem macOS nesta fase).
 - **Dados:** 100% locais, em pastas escolhidas pelo usuário.
-- **Status:** MVP concluído — fases 0 a 9 do `docs/ROADMAP.md` implementadas.
+- **Status:** MVP e distribuição concluídos — fases 0 a 10 do `docs/ROADMAP.md`
+  implementadas.
 
 ## Funcionalidades
 
@@ -24,6 +25,8 @@ lateral e notas em markdown por capítulo.
 - Importação de bíblias pela interface, com validação e confirmação de sobrescrita.
 - Recarga de bíblias e notas ao focar a janela e recuperação de pastas ausentes.
 - Tema claro/escuro e interface em pt-BR/en, com escolha na primeira execução.
+- Instaladores para Linux (`.deb`, `.rpm`, `.AppImage`) e Windows (`.exe`, `.msi`),
+  com as bíblias de exemplo já incluídas no primeiro uso.
 
 ## Pré-requisitos
 
@@ -37,15 +40,21 @@ lateral e notas em markdown por capítulo.
 
 ```bash
 sudo dnf install webkit2gtk4.1-devel openssl-devel curl wget file \
-  libappindicator-gtk3-devel librsvg2-devel libxdo-devel
+  libappindicator-gtk3-devel librsvg2-devel libxdo-devel patchelf
 sudo dnf group install "C Development Tools and Libraries"
 ```
+
+Para gerar `.rpm`, o próprio CLI do Tauri monta o pacote; não é necessário
+`rpm-build`. O `.AppImage` baixa o `linuxdeploy` durante o build.
 
 ### Windows
 
 - Microsoft C++ Build Tools.
-- WebView2 Runtime.
+- WebView2 Runtime (o instalador também instala quando ausente).
 - Rust stable com toolchain MSVC.
+
+O NSIS e o WiX, usados nos instaladores, são baixados automaticamente pelo CLI do
+Tauri.
 
 ## Desenvolvimento
 
@@ -74,12 +83,57 @@ npx tauri build --debug --no-bundle   # compila o binário sem instalador
 git diff --check                      # espaços em branco acidentais
 ```
 
-Não há testes automatizados nesta fase. Empacotamento (instaladores) fica para uma
-fase futura; `bundle.active` está `false`.
+Não há testes automatizados nesta fase.
+
+## Build e instaladores
+
+Os instaladores são nativos: o Linux é compilado no Linux e o Windows no Windows.
+Não há cross-compile.
+
+### Linux
+
+```bash
+npm run tauri build
+```
+
+Artefatos em `src-tauri/target/release/bundle/`:
+
+| Formato | Caminho | Instalação |
+|---|---|---|
+| `.deb` | `bundle/deb/` | `sudo apt install ./charis_0.1.0_amd64.deb` |
+| `.rpm` | `bundle/rpm/` | `sudo dnf install ./charis-0.1.0-1.x86_64.rpm` |
+| `.AppImage` | `bundle/appimage/` | `chmod +x` e executar |
+
+Para gerar só alguns formatos: `npx tauri build --bundles deb,rpm`.
+
+### Windows
+
+```powershell
+npm run tauri build
+```
+
+Artefatos em `src-tauri\target\release\bundle\`:
+
+| Formato | Caminho |
+|---|---|
+| NSIS | `bundle\nsis\charis_0.1.0_x64-setup.exe` |
+| MSI | `bundle\msi\charis_0.1.0_x64_en-US.msi` |
+
+Sem certificado de assinatura, o Windows mostra o aviso do SmartScreen.
+
+### GitHub Actions
+
+O workflow `.github/workflows/release.yml` compila Linux e Windows manualmente
+(`workflow_dispatch`) e publica os instaladores como artefatos baixáveis. Ele não
+cria tags nem releases.
+
+Os instaladores carregam `data/` como recurso do app. No primeiro uso, o app copia
+as bíblias de exemplo para a pasta de dados do app e cria a pasta de notas.
 
 ## Primeira execução
 
-1. Escolher o idioma (pt-BR ou en) e as pastas de bíblias e de notas.
+1. Escolher o idioma (pt-BR ou en) e confirmar as pastas de bíblias e de notas,
+   já preenchidas com as bíblias de exemplo copiadas para a pasta de dados do app.
 2. A sidebar abre expandida, com destino `Meio`.
 3. A coluna do meio abre `en_kjv`, livro `jo`, capítulo 3.
 4. A coluna da direita abre na aba `Notas`, exibindo a nota de João 3.
@@ -111,7 +165,8 @@ O arquivo deve conter um array de 66 livros:
 - Bíblias inválidas são ignoradas na listagem e reportadas ao usuário.
 
 As bíblias de exemplo em `data/` são somente leitura e não devem ser alteradas.
-Use `Configurações…` para apontar a pasta para uma cópia ou para outra pasta.
+No primeiro uso, elas são copiadas para `<pasta-de-dados>/bibles`; use
+`Configurações…` para apontar para outra pasta.
 
 ### Notas
 
@@ -144,6 +199,12 @@ Se uma pasta configurada estiver ausente ou inacessível na abertura, o app most
 modal para escolher outra pasta. Se uma pasta for alterada durante o uso, a lista é
 recarregada ao focar a janela.
 
+No primeiro uso, as pastas de exemplo ficam em `bibles/` e `notes/` dentro da pasta
+de dados do app:
+
+- Linux: `~/.local/share/com.charis.app/`
+- Windows: `%APPDATA%\com.charis.app\`
+
 ## Estrutura
 
 ```
@@ -161,8 +222,9 @@ src/lib/window.ts    restauração/persistência da janela no frontend
 src-tauri/           núcleo Rust e configuração do Tauri
 src-tauri/src/       comandos, menu, notas, config e janela
 src-tauri/icons/     ícones do app
-data/                bíblias de exemplo (somente leitura)
+data/                bíblias de exemplo (somente leitura, embarcadas no app)
 docs/                SDD, specs, decisões e roadmap
+.github/workflows/   build manual de instaladores Linux e Windows
 CONTEXT.md           visão e glossário
 AGENTS.md            instruções para agentes de código
 ```
@@ -179,4 +241,5 @@ AGENTS.md            instruções para agentes de código
 - Sincronização de scroll, seleção, livro, capítulo ou versão entre as colunas.
 - Busca, exportação, backup, atalhos de teclado e múltiplos usuários.
 - Nuvem, contas e sincronização entre dispositivos.
-- Instaladores e distribuição (fase futura).
+- Assinatura de código, atualização automática e instaladores para outras
+  arquiteturas.

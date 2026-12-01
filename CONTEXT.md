@@ -1,7 +1,8 @@
 # Contexto do sistema
 
 O `χάρις` é um sistema desktop de estudo bíblico com notas e múltiplas versões da bíblia.
-O projeto está com o MVP implementado: fases 0 a 9 do `docs/ROADMAP.md`.
+O projeto está com o MVP e a distribuição implementados: fases 0 a 10 do
+`docs/ROADMAP.md`.
 
 ## Branding
 
@@ -73,6 +74,7 @@ Registradas em `docs/DECISIONS/`:
 - `0003-notas-em-markdown.md` — notas em `.md` por capítulo.
 - `0004-colunas-independentes.md` — colunas sem sincronização.
 - `0005-config-local.md` — configuração local em JSON.
+- `0006-dados-exemplo-no-instalador.md` — bíblias de exemplo copiadas no primeiro uso.
 
 ## Glossário
 
@@ -88,4 +90,5 @@ Registradas em `docs/DECISIONS/`:
 
 - Busca, exportação, backup e atalhos de teclado.
 - Sincronização de scroll, seleção ou capítulo entre colunas.
-- Multiusuário, nuvem e empacotamento/distribuição nesta fase.
+- Multiusuário, nuvem, sincronização entre dispositivos e atualização automática.
+- Assinatura de código e instaladores para outras arquiteturas.

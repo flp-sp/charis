@@ -93,6 +93,12 @@ Commit: `feat: resiliência de pastas e recarga ao focar`
 
 Commit: `docs: instruções de desenvolvimento e revisão final`
 
-## Fase futura — Distribuição
+## Fase 10 — Distribuição
 
-Fora deste plano: instaladores para Windows e Linux.
+- [x] Ativar o bundle: `.deb`, `.rpm`, `.AppImage`, NSIS e MSI.
+- [x] Gerar o conjunto completo de ícones, inclusive os exigidos pelo MSI.
+- [x] Empacotar `data/` e copiar as bíblias de exemplo no primeiro uso.
+- [x] Workflow manual no GitHub Actions para Linux e Windows.
+- [x] Documentar build, artefatos e instalação.
+
+Commit: `feat: distribuição com instaladores Linux/Windows e bíblias de exemplo`

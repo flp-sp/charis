@@ -80,9 +80,9 @@ const pt = {
   "settings.close": "Fechar",
   "firstRun.title": "Bem-vindo ao χάρις",
   "firstRun.description":
-    "Escolha o idioma e as pastas onde ficam as bíblias e as notas.",
+    "Escolha o idioma e confirme as pastas. As bíblias de exemplo já vêm incluídas.",
   "firstRun.pathsHint":
-    "Você pode alterar as pastas depois no menu Configurações.",
+    "As bíblias de exemplo foram copiadas para a pasta de dados do app. Você pode trocar as pastas depois no menu Configurações.",
   "firstRun.start": "Começar",
   "common.loading": "Carregando…",
   "common.startupError": "Não foi possível carregar a configuração: {message}",
@@ -166,8 +166,9 @@ const en: Record<TranslationKey, string> = {
   "settings.close": "Close",
   "firstRun.title": "Welcome to χάρις",
   "firstRun.description":
-    "Choose the language and the folders where bibles and notes live.",
-  "firstRun.pathsHint": "You can change the folders later in the Settings menu.",
+    "Choose the language and confirm the folders. Sample bibles are already included.",
+  "firstRun.pathsHint":
+    "The sample bibles were copied to the app data folder. You can change the folders later in the Settings menu.",
   "firstRun.start": "Start",
   "common.loading": "Loading…",
   "common.startupError": "Could not load the configuration: {message}",

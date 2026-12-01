@@ -6,6 +6,9 @@ use tauri::{AppHandle, Manager};
 const CONFIG_FILE: &str = "config.json";
 const CONFIG_BACKUP: &str = "config.bak";
 const SCHEMA_VERSION: u32 = 1;
+const SAMPLE_BIBLES_DIR: &str = "data";
+const BIBLES_FOLDER: &str = "bibles";
+const NOTES_FOLDER: &str = "notes";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AppConfig {
@@ -190,11 +193,86 @@ fn write_config(app: &AppHandle, config: &AppConfig) -> Result<(), String> {
     Ok(())
 }
 
+fn sample_source_dir(app: &AppHandle) -> Result<PathBuf, String> {
+    #[cfg(debug_assertions)]
+    {
+        let _ = app;
+        Ok(PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("..")
+            .join(SAMPLE_BIBLES_DIR))
+    }
+    #[cfg(not(debug_assertions))]
+    {
+        app.path()
+            .resource_dir()
+            .map(|dir| dir.join(SAMPLE_BIBLES_DIR))
+            .map_err(|error| format!("não foi possível resolver os recursos: {error}"))
+    }
+}
+
+fn seed_example_data(app: &AppHandle, config: &mut AppConfig) -> Result<(), String> {
+    let base = app
+        .path()
+        .app_data_dir()
+        .map_err(|error| format!("não foi possível resolver a pasta de dados: {error}"))?;
+    let bibles = base.join(BIBLES_FOLDER);
+    let notes = base.join(NOTES_FOLDER);
+
+    fs::create_dir_all(&bibles)
+        .map_err(|error| format!("não foi possível criar a pasta de bíblias: {error}"))?;
+    fs::create_dir_all(&notes)
+        .map_err(|error| format!("não foi possível criar a pasta de notas: {error}"))?;
+
+    let source = sample_source_dir(app)?;
+    let entries = fs::read_dir(&source)
+        .map_err(|error| format!("não foi possível ler as bíblias de exemplo: {error}"))?;
+
+    let mut found = 0usize;
+    for entry in entries {
+        let entry = entry.map_err(|error| format!("erro ao ler bíblia de exemplo: {error}"))?;
+        let path = entry.path();
+        if path.extension().and_then(|value| value.to_str()) != Some("json") {
+            continue;
+        }
+
+        found += 1;
+        let Some(name) = path.file_name() else {
+            continue;
+        };
+        let destination = bibles.join(name);
+        if destination.exists() {
+            continue;
+        }
+        fs::copy(&path, &destination).map_err(|error| {
+            format!(
+                "não foi possível copiar a bíblia de exemplo {}: {error}",
+                path.display()
+            )
+        })?;
+    }
+
+    if found == 0 {
+        return Err("nenhuma bíblia de exemplo encontrada".to_string());
+    }
+
+    config.paths.bibles = bibles.to_string_lossy().to_string();
+    config.paths.notes = notes.to_string_lossy().to_string();
+    Ok(())
+}
+
+fn default_config_with_examples(app: &AppHandle) -> AppConfig {
+    let mut config = AppConfig::default();
+    if let Err(error) = seed_example_data(app, &mut config) {
+        eprintln!("não foi possível preparar os dados de exemplo: {error}");
+    }
+    config
+}
+
 pub fn load_config(app: &AppHandle) -> Result<ConfigLoad, String> {
     let path = config_path(app)?;
 
     if !path.exists() {
-        let config = AppConfig::default();
+        let config = default_config_with_examples(app);
         write_config(app, &config)?;
         return Ok(ConfigLoad {
             config,
@@ -214,7 +292,7 @@ pub fn load_config(app: &AppHandle) -> Result<ConfigLoad, String> {
         }),
         Ok(_) => {
             backup_corrupted(&path)?;
-            let config = AppConfig::default();
+            let config = default_config_with_examples(app);
             write_config(app, &config)?;
             Ok(ConfigLoad {
                 config,
@@ -224,7 +302,7 @@ pub fn load_config(app: &AppHandle) -> Result<ConfigLoad, String> {
         }
         Err(_) => {
             backup_corrupted(&path)?;
-            let config = AppConfig::default();
+            let config = default_config_with_examples(app);
             write_config(app, &config)?;
             Ok(ConfigLoad {
                 config,
