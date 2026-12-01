@@ -3,6 +3,8 @@
 App desktop de estudo bíblico com duas colunas de bíblia independentes, navegação
 lateral e notas em markdown por capítulo.
 
+![Imagen da tela](assets/tela.png)
+
 - **Stack:** Tauri 2 + React 19 + TypeScript + Vite.
 - **Alvos:** Windows e Linux (sem macOS nesta fase).
 - **Dados:** 100% locais, em pastas escolhidas pelo usuário.
