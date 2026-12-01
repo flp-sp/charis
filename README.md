@@ -5,6 +5,8 @@ lateral e notas em markdown por capítulo.
 
 ![Imagen da tela](assets/tela.png)
 
+> Outras bilblias compatíveis [aqui](https://github.com/thiagobodruk/bible/tree/master/json)
+
 - **Stack:** Tauri 2 + React 19 + TypeScript + Vite.
 - **Alvos:** Windows e Linux (sem macOS nesta fase).
 - **Dados:** 100% locais, em pastas escolhidas pelo usuário.

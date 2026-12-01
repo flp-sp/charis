@@ -7,6 +7,9 @@ dist-ssr
 src-tauri/target
 src-tauri/gen
 
+# Artefatos de release (binários)
+release/
+
 # Editores
 .vscode/*
 !.vscode/extensions.json
