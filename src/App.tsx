@@ -6,6 +6,7 @@ import { RightColumn } from "./components/RightColumn";
 import { Sidebar } from "./components/Sidebar";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { setMenuLanguage } from "./lib/api";
+import { BiblesRefreshProvider } from "./lib/bibles";
 import { ConfigProvider, useConfig } from "./lib/config";
 import { I18nProvider, useI18n } from "./lib/i18n";
 import type { VerseHighlight } from "./lib/types";
@@ -13,7 +14,9 @@ import type { VerseHighlight } from "./lib/types";
 function App() {
   return (
     <ConfigProvider>
-      <ConfiguredApp />
+      <BiblesRefreshProvider>
+        <ConfiguredApp />
+      </BiblesRefreshProvider>
     </ConfigProvider>
   );
 }

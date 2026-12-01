@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { listBibles, listBooks } from "../lib/api";
+import { useBiblesRefresh } from "../lib/bibles";
 import { useConfig } from "../lib/config";
 import { useI18n } from "../lib/i18n";
 import type { BibleCatalog, BookInfo, SidebarTarget } from "../lib/types";
@@ -20,6 +21,7 @@ interface SidebarProps {
 
 export function Sidebar({ onOpenSettings }: SidebarProps) {
   const { config, updateConfig } = useConfig();
+  const { revision } = useBiblesRefresh();
   const { t } = useI18n();
   const [bibleState, setBibleState] = useState<BibleState>({ kind: "loading" });
   const [bookState, setBookState] = useState<BookState>({ kind: "loading" });
@@ -59,7 +61,7 @@ export function Sidebar({ onOpenSettings }: SidebarProps) {
     return () => {
       active = false;
     };
-  }, [biblesPath]);
+  }, [biblesPath, revision]);
 
   const catalog = bibleState.kind === "ready" ? bibleState.catalog : null;
   const versions = useMemo(

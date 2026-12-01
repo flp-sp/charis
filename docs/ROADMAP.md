@@ -70,10 +70,10 @@ Commit: `feat: notas markdown por capítulo com autosave`
 
 ## Fase 7 — Importação de bíblias
 
-- [ ] Botão de importação com seletor de arquivo.
-- [ ] Validação antes de copiar.
-- [ ] Cópia para a pasta configurada, com confirmação de sobrescrita.
-- [ ] Atualização da lista de versões.
+- [x] Botão de importação com seletor de arquivo.
+- [x] Validação antes de copiar.
+- [x] Cópia para a pasta configurada, com confirmação de sobrescrita.
+- [x] Atualização da lista de versões.
 
 Commit: `feat: importação de novas bíblias pela interface`
 

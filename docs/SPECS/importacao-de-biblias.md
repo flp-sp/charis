@@ -2,7 +2,7 @@
 
 - Nome: Importação de bíblias
 - Descrição: Descreve como uma nova bíblia entra no sistema pela interface
-- Status: especificado
+- Status: implementado
 - Documentos relacionados: `parse-show-bible.md`, `persistencia-e-config.md`
 
 ## Contexto
@@ -43,23 +43,33 @@ configurada e disponibilizar a versão imediatamente na sidebar.
 - Importação por cópia, não por referência (decisão registrada na conversa de specs).
 - Sem metadados externos; label = nome do arquivo.
 - Reutiliza a validação da camada de dados de `parse-show-bible.md`.
+- A ação fica no diálogo de Configurações, na seção da pasta de bíblias.
+- A confirmação de sobrescrita é um modal do próprio app, traduzido como o resto da UI.
+- A inspeção valida e informa nome, versão, quantidade de livros e se já existe
+  arquivo com o mesmo nome, antes de qualquer cópia.
+- A gravação copia para um arquivo temporário na pasta de destino e só então o
+  renomeia para o nome final; em caso de falha, o arquivo anterior é preservado.
+- Selecionar um arquivo que já está na pasta de bíblias não copia nem apaga nada;
+  a importação apenas confirma o estado atual.
+- A UI mantém uma revisão compartilhada da lista de bíblias; após importar, a
+  sidebar e o próprio diálogo recarregam a pasta sem reiniciar o app.
 
 ## Critérios de aceite
 
-- [ ] CA1: importar `data/pt_naa.json` para uma pasta vazia disponibiliza `pt_naa`.
-- [ ] CA2: um JSON inválido é rejeitado com mensagem e não aparece na lista.
-- [ ] CA3: importar um arquivo com nome existente pede confirmação.
-- [ ] CA4: recusar a sobrescrita mantém o arquivo antigo intacto.
-- [ ] CA5: a versão importada aparece na sidebar sem reiniciar.
-- [ ] CA6: o arquivo original permanece inalterado.
+- [x] CA1: importar `data/pt_naa.json` para uma pasta vazia disponibiliza `pt_naa`.
+- [x] CA2: um JSON inválido é rejeitado com mensagem e não aparece na lista.
+- [x] CA3: importar um arquivo com nome existente pede confirmação.
+- [x] CA4: recusar a sobrescrita mantém o arquivo antigo intacto.
+- [x] CA5: a versão importada aparece na sidebar sem reiniciar.
+- [x] CA6: o arquivo original permanece inalterado.
 
 ## Tarefas
 
-- [ ] T1: adicionar a ação e o seletor de arquivo.
-- [ ] T2: reutilizar a validação de bíblia.
-- [ ] T3: implementar cópia e confirmação de sobrescrita.
-- [ ] T4: atualizar a lista de versões após importar.
-- [ ] T5: implementar mensagens de erro.
+- [x] T1: adicionar a ação e o seletor de arquivo.
+- [x] T2: reutilizar a validação de bíblia.
+- [x] T3: implementar cópia e confirmação de sobrescrita.
+- [x] T4: atualizar a lista de versões após importar.
+- [x] T5: implementar mensagens de erro.
 
 ## Riscos
 

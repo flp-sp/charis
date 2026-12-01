@@ -67,6 +67,13 @@ export interface BibleCatalog {
   invalid: BibleIssue[];
 }
 
+export interface ImportInspection {
+  fileName: string;
+  version: string;
+  bookCount: number;
+  exists: boolean;
+}
+
 export interface BookInfo {
   abbrev: string;
   name: string;

@@ -2,9 +2,11 @@ import { invoke } from "@tauri-apps/api/core";
 import type {
   AppConfig,
   BibleCatalog,
+  BibleSummary,
   BookInfo,
   Chapter,
   ConfigLoad,
+  ImportInspection,
   Language,
   NoteContent,
 } from "./types";
@@ -35,6 +37,21 @@ export function readChapter(
   chapter: number,
 ): Promise<Chapter> {
   return invoke<Chapter>("read_chapter", { folder, version, book, chapter });
+}
+
+export function inspectBible(
+  folder: string,
+  source: string,
+): Promise<ImportInspection> {
+  return invoke<ImportInspection>("inspect_bible", { folder, source });
+}
+
+export function importBible(
+  folder: string,
+  source: string,
+  overwrite: boolean,
+): Promise<BibleSummary> {
+  return invoke<BibleSummary>("import_bible", { folder, source, overwrite });
 }
 
 export function readNote(

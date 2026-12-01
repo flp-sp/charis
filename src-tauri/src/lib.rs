@@ -21,6 +21,8 @@ pub fn run() {
             bible::list_bibles,
             bible::list_books,
             bible::read_chapter,
+            bible::inspect_bible,
+            bible::import_bible,
             notes::read_note,
             notes::write_note,
             config::get_config,

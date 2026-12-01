@@ -35,6 +35,15 @@ pub struct BibleCatalog {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ImportInspection {
+    pub file_name: String,
+    pub version: String,
+    pub book_count: usize,
+    pub exists: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct BookInfo {
     pub abbrev: String,
     pub name: String,
@@ -162,6 +171,147 @@ pub fn list_bibles(folder: String) -> Result<BibleCatalog, String> {
         bibles,
         invalid,
     })
+}
+
+fn require_json_file(source: &str) -> Result<PathBuf, String> {
+    if source.trim().is_empty() {
+        return Err("nenhum arquivo selecionado".to_string());
+    }
+    let path = PathBuf::from(source);
+    if !path.is_file() {
+        return Err("arquivo de origem não encontrado".to_string());
+    }
+    let is_json = path
+        .extension()
+        .and_then(|extension| extension.to_str())
+        .map(|extension| extension.eq_ignore_ascii_case("json"))
+        .unwrap_or(false);
+    if !is_json {
+        return Err("o arquivo selecionado não é um .json".to_string());
+    }
+    Ok(path)
+}
+
+fn inspect_source(folder: &str, source: &Path) -> Result<(PathBuf, ImportInspection), String> {
+    let directory = require_folder(folder)?;
+    let books = parse_bible(source)?;
+    let file_name = source
+        .file_name()
+        .map(|name| name.to_string_lossy().to_string())
+        .unwrap_or_default();
+    if file_name.is_empty() {
+        return Err("nome de arquivo inválido".to_string());
+    }
+    let version = version_id(source);
+    safe_version(&version)?;
+    let destination = directory.join(&file_name);
+    Ok((
+        destination.clone(),
+        ImportInspection {
+            file_name,
+            version,
+            book_count: books.len(),
+            exists: destination.is_file(),
+        },
+    ))
+}
+
+fn same_file(left: &Path, right: &Path) -> bool {
+    match (fs::canonicalize(left), fs::canonicalize(right)) {
+        (Ok(left), Ok(right)) => left == right,
+        _ => false,
+    }
+}
+
+fn copy_bible(source: &Path, destination: &Path) -> Result<(), String> {
+    let directory = destination
+        .parent()
+        .ok_or_else(|| "pasta de destino inválida".to_string())?;
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|duration| duration.as_nanos())
+        .unwrap_or(0);
+    let token = format!("{}-{stamp}", std::process::id());
+    let temporary = directory.join(format!(".charis-import-{token}.tmp"));
+    let backup = directory.join(format!(".charis-import-{token}.bak"));
+
+    if let Err(error) = fs::copy(source, &temporary) {
+        let _ = fs::remove_file(&temporary);
+        return Err(format!("não foi possível copiar o arquivo: {error}"));
+    }
+
+    let had_existing = destination.exists();
+    if had_existing {
+        fs::rename(destination, &backup).map_err(|error| {
+            let _ = fs::remove_file(&temporary);
+            format!("não foi possível preparar a sobrescrita: {error}")
+        })?;
+    }
+
+    match fs::rename(&temporary, destination) {
+        Ok(()) => {
+            if had_existing {
+                let _ = fs::remove_file(&backup);
+            }
+            Ok(())
+        }
+        Err(error) => {
+            let _ = fs::remove_file(&temporary);
+            if had_existing {
+                let _ = fs::rename(&backup, destination);
+            }
+            Err(format!(
+                "não foi possível gravar o arquivo na pasta de bíblias: {error}"
+            ))
+        }
+    }
+}
+
+#[tauri::command]
+pub async fn inspect_bible(folder: String, source: String) -> Result<ImportInspection, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let source = require_json_file(&source)?;
+        let (_, inspection) = inspect_source(&folder, &source)?;
+        Ok(inspection)
+    })
+    .await
+    .map_err(|error| format!("falha ao validar a bíblia: {error}"))?
+}
+
+#[tauri::command]
+pub async fn import_bible(
+    folder: String,
+    source: String,
+    overwrite: bool,
+) -> Result<BibleSummary, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let source = require_json_file(&source)?;
+        let (destination, inspection) = inspect_source(&folder, &source)?;
+
+        if same_file(&source, &destination) {
+            return Ok(BibleSummary {
+                version: inspection.version,
+                file_name: inspection.file_name,
+                path: destination.to_string_lossy().to_string(),
+                book_count: inspection.book_count,
+            });
+        }
+
+        if inspection.exists && !overwrite {
+            return Err("já existe um arquivo com esse nome na pasta de bíblias".to_string());
+        }
+
+        copy_bible(&source, &destination)?;
+
+        Ok(BibleSummary {
+            version: inspection.version,
+            file_name: inspection.file_name,
+            path: destination.to_string_lossy().to_string(),
+            book_count: inspection.book_count,
+        })
+    })
+    .await
+    .map_err(|error| format!("falha ao importar a bíblia: {error}"))?
 }
 
 #[tauri::command]

@@ -525,6 +525,22 @@ button {
   width: min(32rem, 100%);
 }
 
+.modal-backdrop-top {
+  z-index: 15;
+}
+
+.modal-confirm {
+  width: min(28rem, 100%);
+}
+
+.modal-message {
+  margin: 0;
+  padding: 0 1.5rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
 .modal-header {
   display: flex;
   align-items: center;
@@ -560,6 +576,10 @@ button {
   padding: 1rem 1.5rem 1.5rem;
   border-top: 1px solid var(--border);
   margin-top: 0.5rem;
+}
+
+.modal-footer-actions {
+  justify-content: flex-end;
 }
 
 .field {
