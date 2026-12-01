@@ -19,6 +19,10 @@ export function saveConfig(config: AppConfig): Promise<void> {
   return invoke<void>("save_config", { config });
 }
 
+export function checkFolder(path: string): Promise<boolean> {
+  return invoke<boolean>("check_folder", { path });
+}
+
 export function listBibles(folder: string): Promise<BibleCatalog> {
   return invoke<BibleCatalog>("list_bibles", { folder });
 }

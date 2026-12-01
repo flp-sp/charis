@@ -2,7 +2,7 @@
 
 - Nome: Tela principal
 - Descrição: Descreve a tela principal do sistema e suas três colunas
-- Status: em implementação
+- Status: implementado
 - Documentos relacionados: `sidebar-esquerda.md`, `notas.md`, `parse-show-bible.md`, `persistencia-e-config.md`
 
 ## Contexto
@@ -51,26 +51,35 @@ da direita com a aba escolhida, mantendo o estado entre sessões.
 - A navbar da direita pertence somente à coluna da direita.
 - O estado de cada coluna é independente (ADR 0004).
 - Configuração e caminhos vêm de `persistencia-e-config.md`.
+- A janela nasce oculta; o núcleo Rust restaura tamanho, posição e maximizado
+  antes de exibi-la, com mínimo de 1024×600.
+- Redimensionamento e movimento são acompanhados com debounce de 500 ms; ao
+  fechar, o estado medido é gravado antes de destruir a janela.
+- Ao receber foco, o app relê os capítulos das duas colunas de Bíblia e a lista
+  de livros das notas; o editor recarrega a nota apenas quando está limpo.
+- Pasta ausente/inválida abre um modal com um campo para cada pasta com problema;
+  quando as pastas voltam a ser válidas, o modal fecha sozinho. `Continuar`
+  dispensa o modal e mantém o estado vazio correspondente.
 
 ## Critérios de aceite
 
-- [ ] CA1: o app abre com três colunas visíveis e a sidebar expandida na primeira execução.
-- [ ] CA2: a coluna do meio exibe `en_kjv`, João 3 na primeira execução.
-- [ ] CA3: a coluna da direita inicia na aba Notas com a nota de João 3.
-- [ ] CA4: alternar a aba da direita não altera a coluna do meio.
-- [ ] CA5: recolher a sidebar libera espaço para as colunas de conteúdo.
-- [ ] CA6: tema, idioma, janela e estado das colunas sobrevivem ao fechar e abrir o app.
-- [ ] CA7: alterar um `.json` ou `.md` fora do app e focar a janela reflete a mudança.
-- [ ] CA8: pasta ausente na abertura dispara o diálogo de escolha de pasta.
+- [x] CA1: o app abre com três colunas visíveis e a sidebar expandida na primeira execução.
+- [x] CA2: a coluna do meio exibe `en_kjv`, João 3 na primeira execução.
+- [x] CA3: a coluna da direita inicia na aba Notas com a nota de João 3.
+- [x] CA4: alternar a aba da direita não altera a coluna do meio.
+- [x] CA5: recolher a sidebar libera espaço para as colunas de conteúdo.
+- [x] CA6: tema, idioma, janela e estado das colunas sobrevivem ao fechar e abrir o app.
+- [x] CA7: alterar um `.json` ou `.md` fora do app e focar a janela reflete a mudança.
+- [x] CA8: pasta ausente na abertura dispara o diálogo de escolha de pasta.
 
 ## Tarefas
 
 - [x] T1: implementar o shell de três colunas.
 - [x] T2: implementar a navbar Bíblia/Notas da coluna da direita.
 - [x] T3: implementar alternância e persistência de tema.
-- [ ] T4: restaurar estado da janela.
-- [ ] T5: implementar recarga ao focar.
-- [ ] T6: implementar o fluxo de pasta inválida.
+- [x] T4: restaurar estado da janela.
+- [x] T5: implementar recarga ao focar.
+- [x] T6: implementar o fluxo de pasta inválida.
 
 ## Riscos
 

@@ -2,6 +2,7 @@ mod bible;
 mod config;
 mod menu;
 mod notes;
+mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -9,6 +10,9 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_clipboard_manager::init())
         .setup(|app| {
+            if let Err(error) = window::restore(app.handle()) {
+                eprintln!("erro ao restaurar a janela: {error}");
+            }
             if let Err(error) = menu::build_menu(app.handle(), "pt-BR") {
                 eprintln!("erro ao montar o menu: {error}");
             }
@@ -27,6 +31,7 @@ pub fn run() {
             notes::write_note,
             config::get_config,
             config::save_config,
+            config::check_folder,
             menu::set_menu_language
         ])
         .run(tauri::generate_context!())

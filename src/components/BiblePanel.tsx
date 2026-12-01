@@ -56,6 +56,32 @@ export function BiblePanel({
   }, [column.book, column.chapter, column.version, folder]);
 
   useEffect(() => {
+    if (!folder || !column.version || !column.book || !column.chapter) {
+      return;
+    }
+    let active = true;
+    const version = column.version;
+    const book = column.book;
+    const chapter = column.chapter;
+
+    const handleFocus = () => {
+      void readChapter(folder, version, book, chapter)
+        .then((fresh) => {
+          if (active) {
+            setState({ kind: "ready", chapter: fresh });
+          }
+        })
+        .catch(() => undefined);
+    };
+
+    window.addEventListener("focus", handleFocus);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", handleFocus);
+    };
+  }, [column.book, column.chapter, column.version, folder]);
+
+  useEffect(() => {
     if (!highlight || state.kind !== "ready") {
       return;
     }

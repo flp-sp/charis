@@ -2,7 +2,7 @@
 
 - Nome: Persistência e configuração
 - Descrição: Descreve o arquivo de configuração, pastas externas e ciclo de vida do estado
-- Status: especificado
+- Status: implementado
 - Documentos relacionados: `tela-principal.md`, `sidebar-esquerda.md`, `notas.md`, `parse-show-bible.md`
 
 ## Contexto
@@ -89,28 +89,37 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
 
 - Configuração local em JSON (ADR 0005).
 - Pastas externas (ADR 0002).
-- O debounce exato fica na implementação (notas usam debounce próprio).
+- Gravações do config usam debounce de 250 ms; o rastreamento da janela usa
+  500 ms (notas têm debounce próprio de 700 ms).
 - Configurações de tema, idioma e pastas ficam no menu do app, não na sidebar.
+- A janela é restaurada pelo núcleo antes de ser exibida, com mínimo de 1024×600.
+- Redimensionamento e movimento são gravados com debounce de 500 ms; o fechamento
+  grava o estado medido antes de destruir a janela, preservando a geometria normal
+  quando maximizada.
+- `check_folder` valida existência, tipo diretório e legibilidade; o modal de
+  recuperação usa esse comando para decidir quando fechar.
+- Ao focar a janela, bíblias e a lista de livros são relidas; a nota só recarrega
+  quando não há edição pendente.
 
 ## Critérios de aceite
 
-- [ ] CA1: fechar e reabrir restaura tema, idioma, caminhos, colunas, janela e sidebar.
-- [ ] CA2: o config é criado na primeira execução com os valores padrão.
-- [ ] CA3: apagar uma pasta e reabrir dispara o diálogo de escolha.
-- [ ] CA4: cancelar o diálogo mostra estado vazio sem travar.
-- [ ] CA5: um config inválido vira `config.bak` e o app inicia com padrões.
-- [ ] CA6: alterar um `.json`/`.md` fora do app e focar a janela reflete a mudança.
-- [ ] CA7: gravações são atômicas e não deixam JSON pela metade.
+- [x] CA1: fechar e reabrir restaura tema, idioma, caminhos, colunas, janela e sidebar.
+- [x] CA2: o config é criado na primeira execução com os valores padrão.
+- [x] CA3: apagar uma pasta e reabrir dispara o diálogo de escolha.
+- [x] CA4: cancelar o diálogo mostra estado vazio sem travar.
+- [x] CA5: um config inválido vira `config.bak` e o app inicia com padrões.
+- [x] CA6: alterar um `.json`/`.md` fora do app e focar a janela reflete a mudança.
+- [x] CA7: gravações são atômicas e não deixam JSON pela metade.
 
 ## Tarefas
 
-- [ ] T1: definir tipos e schema do config.
-- [ ] T2: implementar leitura/gravação atômica.
-- [ ] T3: implementar padrões e primeira execução.
-- [ ] T4: implementar fluxo de pasta inválida/cancelada.
-- [ ] T5: implementar backup de config corrompido.
-- [ ] T6: implementar debounce de gravação.
-- [ ] T7: implementar recarga ao focar.
+- [x] T1: definir tipos e schema do config.
+- [x] T2: implementar leitura/gravação atômica.
+- [x] T3: implementar padrões e primeira execução.
+- [x] T4: implementar fluxo de pasta inválida/cancelada.
+- [x] T5: implementar backup de config corrompido.
+- [x] T6: implementar debounce de gravação.
+- [x] T7: implementar recarga ao focar.
 
 ## Riscos
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { listBooks } from "../lib/api";
+import { useBiblesRefresh } from "../lib/bibles";
 import { useI18n } from "../lib/i18n";
 import type { BookInfo } from "../lib/types";
 import { NoteEditor } from "./NoteEditor";
@@ -28,6 +29,7 @@ export function NotesPanel({
   onOpenReference,
 }: NotesPanelProps) {
   const { t } = useI18n();
+  const { revision } = useBiblesRefresh();
   const [books, setBooks] = useState<BookInfo[]>([]);
 
   useEffect(() => {
@@ -53,7 +55,7 @@ export function NotesPanel({
     return () => {
       active = false;
     };
-  }, [biblesFolder, middleVersion]);
+  }, [biblesFolder, middleVersion, revision]);
 
   if (!notesFolder) {
     return (

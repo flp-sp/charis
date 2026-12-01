@@ -79,9 +79,9 @@ Commit: `feat: importação de novas bíblias pela interface`
 
 ## Fase 8 — Resiliência e recarga
 
-- [ ] Pasta ausente/inválida pede outra pasta.
-- [ ] Recarga de `.json` e `.md` ao focar a janela.
-- [ ] Restauração de janela, sidebar e colunas.
+- [x] Pasta ausente/inválida pede outra pasta.
+- [x] Recarga de `.json` e `.md` ao focar a janela.
+- [x] Restauração de janela, sidebar e colunas.
 
 Commit: `feat: resiliência de pastas e recarga ao focar`
 

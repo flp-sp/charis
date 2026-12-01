@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -17,6 +18,13 @@ const BiblesRefreshContext = createContext<BiblesRefreshValue | null>(null);
 export function BiblesRefreshProvider({ children }: { children: ReactNode }) {
   const [revision, setRevision] = useState(0);
   const refresh = useCallback(() => setRevision((value) => value + 1), []);
+
+  useEffect(() => {
+    const handleFocus = () => setRevision((value) => value + 1);
+    window.addEventListener("focus", handleFocus);
+    return () => window.removeEventListener("focus", handleFocus);
+  }, []);
+
   const value = useMemo(() => ({ revision, refresh }), [revision, refresh]);
 
   return (

@@ -241,6 +241,15 @@ pub fn get_config(app: AppHandle) -> Result<ConfigLoad, String> {
 }
 
 #[tauri::command]
+pub fn check_folder(path: String) -> bool {
+    if path.trim().is_empty() {
+        return false;
+    }
+    let directory = PathBuf::from(path);
+    directory.is_dir() && fs::read_dir(&directory).is_ok()
+}
+
+#[tauri::command]
 pub fn save_config(app: AppHandle, config: AppConfig) -> Result<(), String> {
     if config.schema_version != SCHEMA_VERSION {
         return Err(format!(

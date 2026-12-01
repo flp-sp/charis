@@ -1,15 +1,25 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { BiblePanel } from "./components/BiblePanel";
 import { FirstRunDialog } from "./components/FirstRunDialog";
+import { FolderRecoveryDialog } from "./components/FolderRecoveryDialog";
 import { RightColumn } from "./components/RightColumn";
 import { Sidebar } from "./components/Sidebar";
 import { SettingsDialog } from "./components/SettingsDialog";
-import { setMenuLanguage } from "./lib/api";
+import { checkFolder, saveConfig, setMenuLanguage } from "./lib/api";
 import { BiblesRefreshProvider } from "./lib/bibles";
 import { ConfigProvider, useConfig } from "./lib/config";
 import { I18nProvider, useI18n } from "./lib/i18n";
-import type { VerseHighlight } from "./lib/types";
+import type { VerseHighlight, WindowState } from "./lib/types";
+import { useWindowTracking } from "./lib/window";
+
+const DEFAULT_WINDOW: WindowState = {
+  width: 1280,
+  height: 800,
+  x: null,
+  y: null,
+  maximized: false,
+};
 
 function App() {
   return (
@@ -94,10 +104,48 @@ function Shell({
   const { t } = useI18n();
   const { config, updateConfig } = useConfig();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [folderRecovery, setFolderRecovery] = useState(false);
   const [highlight, setHighlight] = useState<VerseHighlight | null>(null);
+  const startupChecked = useRef(false);
   const sidebarCollapsed = config?.sidebarCollapsed ?? false;
   const middleBook = config?.middle.book ?? "";
   const middleChapter = config?.middle.chapter ?? 0;
+
+  useWindowTracking({
+    read: () => config?.window ?? DEFAULT_WINDOW,
+    onChange: (windowState) =>
+      updateConfig((current) => ({ ...current, window: windowState })),
+    onClose: async (windowState) => {
+      if (config) {
+        await saveConfig({ ...config, window: windowState });
+      }
+    },
+  });
+
+  useEffect(() => {
+    if (!config || firstRun || startupChecked.current) {
+      return;
+    }
+    startupChecked.current = true;
+
+    let active = true;
+    void Promise.all([
+      checkFolder(config.paths.bibles),
+      checkFolder(config.paths.notes),
+    ])
+      .then(([bibles, notes]) => {
+        if (active && (!bibles || !notes)) {
+          setFolderRecovery(true);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      active = false;
+    };
+  }, [config, firstRun]);
+
+  const closeFolderRecovery = useCallback(() => setFolderRecovery(false), []);
 
   const openReference = useCallback(
     (book: string, chapter: number, verse: number | null) => {
@@ -194,6 +242,9 @@ function Shell({
       />
 
       {firstRun && <FirstRunDialog />}
+      {folderRecovery && (
+        <FolderRecoveryDialog onClose={closeFolderRecovery} />
+      )}
       <SettingsDialog
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
