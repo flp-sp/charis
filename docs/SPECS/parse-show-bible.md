@@ -2,7 +2,7 @@
 
 - Nome: Montar capítulo
 - Descrição: Descreve como as bíblias são carregadas, validadas e renderizadas
-- Status: especificado
+- Status: implementado
 - Documentos relacionados: `tela-principal.md`, `sidebar-esquerda.md`, `importacao-de-biblias.md`, `persistencia-e-config.md`
 
 ## Contexto
@@ -53,28 +53,31 @@ coluna de conteúdo, com versículos numerados e referência copiável.
 - A validação exige 66 livros, `abbrev` e `name` não vazios e `chapters` como
   arrays de strings.
 - O app não reordena nem traduz os livros; usa a ordem e os nomes do arquivo.
+- O config guarda `rightInitialized`; enquanto falso, a primeira troca da direita para
+  a aba Bíblia copia o estado do meio. Seleções feitas pela sidebar na direita também
+  marcam o estado como inicializado.
 
 ## Critérios de aceite
 
-- [ ] CA1: as três bíblias de `data/` aparecem com labels `en_kjv`, `pt_bkj` e `pt_naa`.
-- [ ] CA2: João 3 renderiza 36 versículos numerados em `pt_naa`.
-- [ ] CA3: clicar em um versículo copia no formato definido.
-- [ ] CA4: rolar a coluna do meio não move a coluna da direita.
-- [ ] CA5: trocar o capítulo do meio não altera a direita.
-- [ ] CA6: as colunas podem usar versões diferentes.
-- [ ] CA7: um JSON inválido na pasta não quebra o app e gera aviso.
-- [ ] CA8: o livro/capítulo de cada coluna é restaurado ao reabrir.
-- [ ] CA9: a direita vira Bíblia pela primeira vez com o estado do meio.
+- [x] CA1: as três bíblias de `data/` aparecem com labels `en_kjv`, `pt_bkj` e `pt_naa`.
+- [x] CA2: João 3 renderiza 36 versículos numerados em `pt_naa`.
+- [x] CA3: clicar em um versículo copia no formato definido.
+- [x] CA4: rolar a coluna do meio não move a coluna da direita.
+- [x] CA5: trocar o capítulo do meio não altera a direita.
+- [x] CA6: as colunas podem usar versões diferentes.
+- [x] CA7: um JSON inválido na pasta não quebra o app e gera aviso.
+- [x] CA8: o livro/capítulo de cada coluna é restaurado ao reabrir.
+- [x] CA9: a direita vira Bíblia pela primeira vez com o estado do meio.
 
 ## Tarefas
 
-- [ ] T1: implementar listagem e leitura dos JSONs.
-- [ ] T2: implementar validação.
-- [ ] T3: implementar renderização do capítulo.
-- [ ] T4: implementar numeração e cópia de referência.
-- [ ] T5: implementar estado independente por coluna.
-- [ ] T6: implementar o estado inicial da direita.
-- [ ] T7: persistir e restaurar livro/capítulo/versão.
+- [x] T1: implementar listagem e leitura dos JSONs.
+- [x] T2: implementar validação.
+- [x] T3: implementar renderização do capítulo.
+- [x] T4: implementar numeração e cópia de referência.
+- [x] T5: implementar estado independente por coluna.
+- [x] T6: implementar o estado inicial da direita.
+- [x] T7: persistir e restaurar livro/capítulo/versão.
 
 ## Riscos
 

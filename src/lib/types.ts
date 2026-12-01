@@ -40,6 +40,7 @@ export interface AppConfig {
   window: WindowState;
   sidebarCollapsed: boolean;
   sidebarTarget: SidebarTarget;
+  rightInitialized: boolean;
 }
 
 export interface ConfigLoad {

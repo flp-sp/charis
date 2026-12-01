@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
+import { BiblePanel } from "./components/BiblePanel";
 import { FirstRunDialog } from "./components/FirstRunDialog";
+import { RightColumn } from "./components/RightColumn";
 import { Sidebar } from "./components/Sidebar";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { setMenuLanguage } from "./lib/api";
@@ -139,17 +141,14 @@ function Shell({
         >
           {t("layout.middle")}
         </header>
-        <div className="column-body">
-          <p className="placeholder">{t("layout.biblePlaceholder")}</p>
-        </div>
+        <BiblePanel
+          folder={config?.paths.bibles ?? ""}
+          column={config?.middle ?? { version: "", book: "", chapter: 1 }}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
       </section>
 
-      <section className="column column-right">
-        <header className="column-header">{t("layout.right")}</header>
-        <div className="column-body">
-          <p className="placeholder">{t("layout.rightPlaceholder")}</p>
-        </div>
-      </section>
+      <RightColumn onOpenSettings={() => setSettingsOpen(true)} />
 
       {firstRun && <FirstRunDialog />}
       <SettingsDialog

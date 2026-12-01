@@ -230,6 +230,120 @@ button {
   padding: 1.25rem;
 }
 
+.right-navbar {
+  display: flex;
+  padding: 0;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tab-button + .tab-button {
+  border-left: 1px solid var(--border);
+}
+
+.tab-button:hover {
+  color: var(--text);
+}
+
+.tab-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.tab-button.active {
+  border-bottom-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.bible-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bible-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.bible-book {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.bible-version {
+  flex: none;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
+  font-size: 0.72rem;
+}
+
+.verse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verse {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.verse-number {
+  min-width: 2rem;
+  flex: none;
+  padding: 0.1rem 0.3rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: right;
+  cursor: pointer;
+}
+
+.verse-number:hover {
+  background: var(--surface-alt);
+}
+
+.verse-number:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.verse-text {
+  line-height: 1.65;
+}
+
 .placeholder {
   margin: 0;
   color: var(--muted);

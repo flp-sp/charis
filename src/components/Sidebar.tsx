@@ -136,6 +136,7 @@ export function Sidebar({ onOpenSettings }: SidebarProps) {
             tab: "bible",
             ...changes,
           },
+          rightInitialized: true,
         };
       }
       return { ...current, middle: { ...current.middle, ...changes } };
@@ -195,6 +196,11 @@ export function Sidebar({ onOpenSettings }: SidebarProps) {
         )}
         {catalog && biblesPath && catalog.bibles.length === 0 && (
           <p className="status">{t("sidebar.noVersions")}</p>
+        )}
+        {catalog && catalog.invalid.length > 0 && (
+          <p className="status">
+            {t("sidebar.invalidFiles", { count: catalog.invalid.length })}
+          </p>
         )}
 
         {showFields && (

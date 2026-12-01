@@ -66,7 +66,8 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
     "maximized": false
   },
   "sidebarCollapsed": false,
-  "sidebarTarget": "middle"
+  "sidebarTarget": "middle",
+  "rightInitialized": false
 }
 ```
 
@@ -75,6 +76,7 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
 - `paths.*`: caminhos absolutos.
 - `middle` e `right`: estado de cada coluna; `right.tab`: `bible` ou `notes`.
 - `sidebarTarget`: coluna que recebe a seleção da sidebar (`middle` ou `right`).
+- `rightInitialized`: indica se a coluna da direita já recebeu estado próprio de Bíblia.
 - `window.x`/`y`: `null` quando o sistema decide a posição.
 
 ## Requisitos não funcionais

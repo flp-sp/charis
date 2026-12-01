@@ -20,6 +20,8 @@ pub struct AppConfig {
     pub sidebar_collapsed: bool,
     #[serde(rename = "sidebarTarget", default)]
     pub sidebar_target: SidebarTarget,
+    #[serde(rename = "rightInitialized", default)]
+    pub right_initialized: bool,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -116,6 +118,7 @@ impl Default for AppConfig {
             window: WindowState::default(),
             sidebar_collapsed: false,
             sidebar_target: SidebarTarget::Middle,
+            right_initialized: false,
         }
     }
 }

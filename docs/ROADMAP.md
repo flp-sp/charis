@@ -51,10 +51,10 @@ Commit: `feat: sidebar de seleção com estado persistido`
 
 ## Fase 5 — Painéis de bíblia
 
-- [ ] Colunas do meio e da direita independentes.
-- [ ] Navbar da direita alternando Bíblia/Notas.
-- [ ] Números de versículo clicáveis copiando `Livro Cap:Vers (versão)`.
-- [ ] Sem sincronização entre colunas.
+- [x] Colunas do meio e da direita independentes.
+- [x] Navbar da direita alternando Bíblia/Notas.
+- [x] Números de versículo clicáveis copiando `Livro Cap:Vers (versão)`.
+- [x] Sem sincronização entre colunas.
 
 Commit: `feat: painéis de bíblia independentes`
 

@@ -2,7 +2,7 @@
 
 - Nome: Tela principal
 - Descrição: Descreve a tela principal do sistema e suas três colunas
-- Status: especificado
+- Status: em implementação
 - Documentos relacionados: `sidebar-esquerda.md`, `notas.md`, `parse-show-bible.md`, `persistencia-e-config.md`
 
 ## Contexto
@@ -65,9 +65,9 @@ da direita com a aba escolhida, mantendo o estado entre sessões.
 
 ## Tarefas
 
-- [ ] T1: implementar o shell de três colunas.
-- [ ] T2: implementar a navbar Bíblia/Notas da coluna da direita.
-- [ ] T3: implementar alternância e persistência de tema.
+- [x] T1: implementar o shell de três colunas.
+- [x] T2: implementar a navbar Bíblia/Notas da coluna da direita.
+- [x] T3: implementar alternância e persistência de tema.
 - [ ] T4: restaurar estado da janela.
 - [ ] T5: implementar recarga ao focar.
 - [ ] T6: implementar o fluxo de pasta inválida.

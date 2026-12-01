@@ -6,6 +6,7 @@ mod menu;
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_clipboard_manager::init())
         .setup(|app| {
             if let Err(error) = menu::build_menu(app.handle(), "pt-BR") {
                 eprintln!("erro ao montar o menu: {error}");
