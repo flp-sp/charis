@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { FirstRunDialog } from "./components/FirstRunDialog";
+import { Sidebar } from "./components/Sidebar";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { setMenuLanguage } from "./lib/api";
 import { ConfigProvider, useConfig } from "./lib/config";
@@ -85,7 +86,9 @@ function Shell({
   dismissRecovered,
 }: ShellProps) {
   const { t } = useI18n();
+  const { config, updateConfig } = useConfig();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const sidebarCollapsed = config?.sidebarCollapsed ?? false;
 
   useEffect(() => {
     let disposed = false;
@@ -106,28 +109,42 @@ function Shell({
   }, []);
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="sidebar-head">
-          <h1 className="brand" lang="el">
-            χάρις
-          </h1>
-          <p className="tagline">{t("brand.tagline")}</p>
-        </div>
-        <div className="sidebar-body">
-          <h2 className="section-title">{t("layout.sidebar")}</h2>
-          <p className="placeholder">{t("layout.sidebarHint")}</p>
-        </div>
-      </aside>
+    <div
+      className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}
+    >
+      <Sidebar onOpenSettings={() => setSettingsOpen(true)} />
 
-      <section className="column">
-        <header className="column-header">{t("layout.middle")}</header>
+      {sidebarCollapsed && (
+        <button
+          type="button"
+          className="sidebar-expand"
+          aria-label={t("sidebar.expand")}
+          title={t("sidebar.expand")}
+          onClick={() =>
+            updateConfig((current) => ({
+              ...current,
+              sidebarCollapsed: false,
+            }))
+          }
+        >
+          »
+        </button>
+      )}
+
+      <section className="column column-middle">
+        <header
+          className={`column-header${
+            sidebarCollapsed ? " column-header-with-toggle" : ""
+          }`}
+        >
+          {t("layout.middle")}
+        </header>
         <div className="column-body">
           <p className="placeholder">{t("layout.biblePlaceholder")}</p>
         </div>
       </section>
 
-      <section className="column">
+      <section className="column column-right">
         <header className="column-header">{t("layout.right")}</header>
         <div className="column-body">
           <p className="placeholder">{t("layout.rightPlaceholder")}</p>

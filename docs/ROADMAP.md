@@ -42,10 +42,10 @@ Commit: `feat: shell do app com i18n, tema e menu de configurações`
 
 ## Fase 4 — Sidebar
 
-- [ ] Recolher/expandir, expandida na primeira execução.
-- [ ] Seleção de coluna de destino (meio por padrão), versão, livro e capítulo.
-- [ ] Nomes dos livros vindos da versão da coluna do meio.
-- [ ] Estado persistido no config.
+- [x] Recolher/expandir, expandida na primeira execução.
+- [x] Seleção de coluna de destino (meio por padrão), versão, livro e capítulo.
+- [x] Nomes dos livros vindos da versão da coluna do meio.
+- [x] Estado persistido no config.
 
 Commit: `feat: sidebar de seleção com estado persistido`
 

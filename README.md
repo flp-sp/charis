@@ -6,7 +6,7 @@ em markdown por capítulo.
 - **Stack:** Tauri 2 + React 19 + TypeScript + Vite.
 - **Alvos:** Windows e Linux.
 - **Dados:** 100% locais, em pastas escolhidas pelo usuário.
-- **Status:** desenvolvimento inicial (Fase 1 — scaffold).
+- **Status:** desenvolvimento inicial (Fase 4 — sidebar concluída).
 
 ## Pré-requisitos
 
@@ -62,7 +62,7 @@ src/                 interface React + TypeScript
 src/main.tsx         entrada da UI
 src/App.tsx          shell, colunas e banners
 src/styles.css       estilos e temas claro/escuro
-src/components/      diálogos de primeira execução e configurações
+src/components/      sidebar, diálogos de primeira execução e configurações
 src/lib/api.ts       comandos Tauri tipados
 src/lib/config.tsx   carregamento e persistência do config
 src/lib/i18n.tsx     traduções pt-BR/en
@@ -85,11 +85,8 @@ AGENTS.md            instruções para agentes de código
 
 ## Próximas fases
 
-1. Camada de dados e configuração.
-2. Shell, i18n, tema e menu.
-3. Sidebar.
-4. Painéis de bíblia.
-5. Notas.
-6. Importação de bíblias.
-7. Resiliência e recarga.
-8. Fechamento.
+1. Painéis de bíblia.
+2. Notas.
+3. Importação de bíblias.
+4. Resiliência e recarga.
+5. Fechamento.

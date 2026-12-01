@@ -1,6 +1,7 @@
 export type Language = "pt-BR" | "en";
 export type Theme = "light" | "dark";
 export type RightTab = "bible" | "notes";
+export type SidebarTarget = "middle" | "right";
 
 export interface UiConfig {
   language: Language;
@@ -38,6 +39,7 @@ export interface AppConfig {
   right: RightColumnState;
   window: WindowState;
   sidebarCollapsed: boolean;
+  sidebarTarget: SidebarTarget;
 }
 
 export interface ConfigLoad {

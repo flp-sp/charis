@@ -2,7 +2,7 @@
 
 - Nome: Sidebar esquerda
 - Descrição: Descreve a sidebar de navegação e suas funções
-- Status: especificado
+- Status: implementado
 - Documentos relacionados: `tela-principal.md`, `parse-show-bible.md`, `persistencia-e-config.md`
 
 ## Contexto
@@ -42,28 +42,37 @@ de conteúdo, com o meio como destino padrão, e que a sidebar possa ser recolhi
 
 - A seleção é identificada por `abbrev` do livro e índice do capítulo (base 1).
 - Os nomes exibidos vêm da versão do meio; a versão de destino pode ser diferente.
+- Trocar a versão mantém o livro e o capítulo selecionados, pois a seleção é
+  identificada por `abbrev` e número do capítulo; trocar o livro volta ao capítulo 1.
+- Se a versão do meio não estiver na pasta, os seletores de livro e capítulo não são
+  exibidos e a sidebar mostra uma mensagem para escolher outra versão para o meio.
+- Recolhida, a sidebar ocupa largura zero; um botão flutuante no topo do conteúdo
+  permite expandi-la.
+- Se a seleção atual não existir na lista derivada do meio (por exemplo, `abbrev` ou
+  capítulo ausente), o valor atual é mantido nos seletores para não perder o estado
+  persistido.
 - Se a versão de destino não tiver o capítulo escolhido, a coluna exibe uma mensagem
   de capítulo indisponível em vez de quebrar.
 - O estado fica em `persistencia-e-config.md`.
 
 ## Critérios de aceite
 
-- [ ] CA1: na primeira execução a sidebar abre expandida com destino `Meio`.
-- [ ] CA2: escolher livro/capítulo com destino `Meio` atualiza apenas a coluna do meio.
-- [ ] CA3: escolher com destino `Direita` atualiza a coluna da direita e a coloca na aba Bíblia.
-- [ ] CA4: a lista de livros acompanha a versão da coluna do meio.
-- [ ] CA5: recolher a sidebar e reabrir o app mantém o estado recolhido.
-- [ ] CA6: a última seleção é restaurada ao reabrir o app.
-- [ ] CA7: trocar a versão de destino não altera a versão do meio.
+- [x] CA1: na primeira execução a sidebar abre expandida com destino `Meio`.
+- [x] CA2: escolher livro/capítulo com destino `Meio` atualiza apenas a coluna do meio.
+- [x] CA3: escolher com destino `Direita` atualiza a coluna da direita e a coloca na aba Bíblia.
+- [x] CA4: a lista de livros acompanha a versão da coluna do meio.
+- [x] CA5: recolher a sidebar e reabrir o app mantém o estado recolhido.
+- [x] CA6: a última seleção é restaurada ao reabrir o app.
+- [x] CA7: trocar a versão de destino não altera a versão do meio.
 
 ## Tarefas
 
-- [ ] T1: implementar os quatro seletores.
-- [ ] T2: implementar o destino padrão `Meio`.
-- [ ] T3: sincronizar listas de livros/capítulos com a versão do meio.
-- [ ] T4: persistir e restaurar o estado.
-- [ ] T5: implementar recolher/expandir.
-- [ ] T6: implementar a troca para a aba Bíblia ao aplicar na direita.
+- [x] T1: implementar os quatro seletores.
+- [x] T2: implementar o destino padrão `Meio`.
+- [x] T3: sincronizar listas de livros/capítulos com a versão do meio.
+- [x] T4: persistir e restaurar o estado.
+- [x] T5: implementar recolher/expandir.
+- [x] T6: implementar a troca para a aba Bíblia ao aplicar na direita.
 
 ## Riscos
 

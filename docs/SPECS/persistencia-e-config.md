@@ -65,7 +65,8 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
     "y": null,
     "maximized": false
   },
-  "sidebarCollapsed": false
+  "sidebarCollapsed": false,
+  "sidebarTarget": "middle"
 }
 ```
 
@@ -73,6 +74,7 @@ comportamento para pastas ausentes e arquivos alterados fora do app.
 - `ui.theme`: `light` ou `dark`.
 - `paths.*`: caminhos absolutos.
 - `middle` e `right`: estado de cada coluna; `right.tab`: `bible` ou `notes`.
+- `sidebarTarget`: coluna que recebe a seleção da sidebar (`middle` ou `right`).
 - `window.x`/`y`: `null` quando o sistema decide a posição.
 
 ## Requisitos não funcionais

@@ -18,6 +18,16 @@ pub struct AppConfig {
     pub window: WindowState,
     #[serde(rename = "sidebarCollapsed")]
     pub sidebar_collapsed: bool,
+    #[serde(rename = "sidebarTarget", default)]
+    pub sidebar_target: SidebarTarget,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SidebarTarget {
+    #[default]
+    Middle,
+    Right,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -105,6 +115,7 @@ impl Default for AppConfig {
             },
             window: WindowState::default(),
             sidebar_collapsed: false,
+            sidebar_target: SidebarTarget::Middle,
         }
     }
 }

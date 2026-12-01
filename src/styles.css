@@ -63,6 +63,14 @@ button {
   min-height: 0;
 }
 
+.app-shell.sidebar-collapsed {
+  grid-template-columns: 0 minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+  display: none;
+}
+
 .sidebar {
   display: flex;
   min-width: 0;
@@ -74,6 +82,47 @@ button {
 .sidebar-head {
   padding: 1.5rem 1.25rem 1rem;
   border-bottom: 1px solid var(--border);
+}
+
+.sidebar-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sidebar-toggle {
+  padding: 0.2rem 0.45rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.sidebar-expand {
+  position: fixed;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 5;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sidebar-expand:hover {
+  border-color: var(--accent);
+}
+
+.sidebar-expand:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.column-header-with-toggle {
+  padding-left: 3.4rem;
 }
 
 .brand {
@@ -97,7 +146,42 @@ button {
 
 .sidebar-body {
   flex: 1;
+  min-height: 0;
+  overflow: auto;
   padding: 1.25rem;
+}
+
+.sidebar-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.select {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.button.button-inline {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .section-title {
@@ -119,6 +203,14 @@ button {
 
 .column + .column {
   border-left: 1px solid var(--border);
+}
+
+.column-middle {
+  grid-column: 2;
+}
+
+.column-right {
+  grid-column: 3;
 }
 
 .column-header {
