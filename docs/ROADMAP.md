@@ -24,10 +24,10 @@ Commit: `chore: scaffold do app Tauri com React e TypeScript`
 
 ## Fase 2 — Camada de dados e configuração
 
-- [ ] Comandos Tauri para listar e ler os `.json` da pasta de bíblias.
-- [ ] Validação do formato de bíblia.
-- [ ] Leitura e gravação atômica do config JSON na pasta de dados do app.
-- [ ] Tipos compartilhados entre Rust e TypeScript.
+- [x] Comandos Tauri para listar e ler os `.json` da pasta de bíblias.
+- [x] Validação do formato de bíblia.
+- [x] Leitura e gravação atômica do config JSON na pasta de dados do app.
+- [x] Tipos compartilhados entre Rust e TypeScript.
 
 Commit: `feat: leitura de bíblias e configuração local`
 

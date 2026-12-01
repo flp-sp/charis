@@ -62,8 +62,10 @@ src/                 interface React + TypeScript
 src/main.tsx         entrada da UI
 src/App.tsx          shell inicial
 src/styles.css       estilos globais
+src/lib/api.ts       comandos Tauri tipados
+src/lib/types.ts     tipos compartilhados com o Rust
 src-tauri/           núcleo Rust e configuração do Tauri
-src-tauri/src/       comandos e inicialização
+src-tauri/src/       comandos de bíblia/config e inicialização
 src-tauri/icons/     ícones do app
 data/                bíblias de exemplo (somente leitura)
 docs/                SDD, specs, decisões e roadmap
